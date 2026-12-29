@@ -1,338 +1,238 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const repoUrl = "https://github.com/SohamShirke473/create-bunstack";
 const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
 ---
 
 <Layout>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
-            <path d="M16 6.5L25 11.75L16 17L7 11.75L16 6.5Z" fill="#fbbf24" />
-            <path
-              d="M7 16.25L16 21.5L25 16.25"
-              stroke="#f59e0b"
-              stroke-width="2.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M7 20.75L16 26L25 20.75"
-              stroke="#f59e0b"
-              stroke-opacity="0.55"
-              stroke-width="2.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </span>
-        <span>create-bunstack</span>
-        <span class="version-pill">v0.1.0</span>
-      </a>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
-      <nav class="topbar-nav" aria-label="Primary">
-        <a href="#builder" class="nav-link nav-hide-mobile">Stack Builder</a>
-        <a href="#architecture" class="nav-link nav-hide-mobile">Architecture</a>
-        <a href={repoUrl} target="_blank" rel="noreferrer" class="nav-link nav-link-github">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <!-- Single polite live region for all copy announcements -->
+  <div id="copy-live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Hidden source for Hero copy CTA -->
+  <code id="hero-cli-source" class="sr-only">{quickstartCmd}</code>
+
+  <!-- Sticky Translucent Navbar -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="wordmark" aria-label="Bunstack home">Bunstack</a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#studio" class="nav-pill nav-hide-mobile">Playground</a>
+        <a href="#how-it-works" class="nav-pill nav-hide-mobile">How it works</a>
+        <a href={repoUrl} target="_blank" rel="noreferrer" class="nav-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path
               d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
             />
           </svg>
           <span>GitHub</span>
         </a>
+        <a href="#studio" class="nav-cta">
+          <span>Try CLI</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
+        </a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-eyebrow">
-          <span class="hero-dot" aria-hidden="true"></span>
-          <span>Plan to publish on npm soon · Built with AI</span>
-        </div>
+  <main id="main-content">
+    <!-- Section 1: Full-Bleed Sunlit Hero -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <img
+        class="hero-media"
+        src={`${base}/images/hero-scene.jpg`}
+        alt=""
+        width="1344"
+        height="756"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-        <h1 class="hero-title">
-          Full-stack Bun monorepos, <span class="hero-title-accent">scaffolded in seconds.</span>
-        </h1>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <h1 id="hero-heading" class="hero-title">
+            Bunstack scaffolds entire full-stack apps
+          </h1>
 
-        <p class="hero-subtitle">
-          A composable CLI for shipping production-ready Bun + Turborepo TypeScript workspaces with
-          end-to-end typed RPC, shared Zod schemas, shadcn/ui, and Docker.
-        </p>
+          <p class="hero-subtitle">
+            Start with one command. Bun, Turborepo, end-to-end typed RPC, packages/ui, auth, and
+            Docker — wired together cleanly.
+          </p>
 
-        <div class="command-bar">
-          <div class="command-code-wrap">
-            <span class="command-prompt" aria-hidden="true">$</span>
-            <code id="hero-command" class="command-text">{quickstartCmd}</code>
-          </div>
-
-          <span class="copy-wrap">
+          <div class="hero-actions">
             <button
               type="button"
-              class="copy-button"
+              class="hero-btn-primary"
               command="--copy"
-              commandfor="hero-command"
-              aria-label="Copy quickstart CLI command"
+              commandfor="hero-cli-source"
+              data-copy-label="CLI quickstart command"
             >
+              <span class="btn-label-default">
+                Copy CLI command <span aria-hidden="true">›</span>
+              </span>
+              <span class="btn-label-copied">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                Copied command
+              </span>
+              <span class="btn-label-failed">Copy failed</span>
+            </button>
+
+            <a href="#studio" class="hero-btn-secondary">
+              Explore stack <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right Floating Apple Glass Notification Cards -->
+        <aside class="hero-notifications" aria-label="Scaffold highlights">
+          <div class="glass-notif">
+            <div class="notif-icon notif-icon--amber" aria-hidden="true">
               <svg
-                class="icon-copy"
-                width="15"
-                height="15"
+                width="18"
+                height="18"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                aria-hidden="true"
               >
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+                <path d="m3 13 9 5 9-5" />
+                <path d="m3 18 9 5 9-5" />
               </svg>
-              <svg
-                class="icon-check"
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-              <svg
-                class="icon-error"
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </svg>
-              <span class="copy-label">Copy</span>
-            </button>
-            <span class="copy-tip" role="status"></span>
-          </span>
-        </div>
+            </div>
+            <div class="notif-body">
+              <div class="notif-header">
+                <span class="notif-title">Monorepo scaffolded</span>
+                <span class="notif-meta">0.4s</span>
+              </div>
+              <p class="notif-desc">apps/web, apps/api &amp; packages/ui ready.</p>
+            </div>
+          </div>
 
-        <div class="hero-meta">
-          <span class="hero-meta-item">Bun ≥ 1.2</span>
-          <span class="hero-meta-sep" aria-hidden="true">/</span>
-          <span class="hero-meta-item">Turborepo</span>
-          <span class="hero-meta-sep" aria-hidden="true">/</span>
-          <span class="hero-meta-item">Strict TypeScript</span>
-          <span class="hero-meta-sep" aria-hidden="true">/</span>
-          <span class="hero-meta-item">Zero config packages</span>
-        </div>
+          <div class="glass-notif">
+            <div class="notif-icon notif-icon--sky" aria-hidden="true">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m16 18 6-6-6-6" />
+                <path d="m8 6-6 6 6 6" />
+              </svg>
+            </div>
+            <div class="notif-body">
+              <div class="notif-header">
+                <span class="notif-title">End-to-end RPC wired</span>
+                <span class="notif-meta">Zod v4</span>
+              </div>
+              <p class="notif-desc">Hono hc / Eden Treaty synced automatically.</p>
+            </div>
+          </div>
+
+          <div class="glass-notif">
+            <div class="notif-icon notif-icon--emerald" aria-hidden="true">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                <path d="m3.3 7 8.7 5 8.7-5" />
+                <path d="M12 22V12" />
+              </svg>
+            </div>
+            <div class="notif-body">
+              <div class="notif-header">
+                <span class="notif-title">Production Docker ready</span>
+                <span class="notif-meta">26/26</span>
+              </div>
+              <p class="notif-desc">Multi-stage turbo prune &amp; healthchecks.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom-Center Floating Glass Pill -->
+      <div class="hero-bottom">
+        <a href="#studio" class="hero-status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Built with AI · Planning npm publish soon <span aria-hidden="true">↓</span></span>
+        </a>
       </div>
     </section>
 
-    <!-- Interactive Stack Builder -->
-    <section id="builder" class="section">
+    <!-- Section 2: Interactive macOS-Style "Bunstack Studio" Window -->
+    <section class="studio-section" id="studio" aria-labelledby="studio-heading">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker">Interactive CLI Builder</span>
-            <h2 class="section-title">Compose your stack</h2>
-            <p class="section-desc">
-              Pick the exact tools you want. The command below updates live so you can paste and
-              scaffold without answering prompts.
-            </p>
-          </div>
+        <div class="section-intro">
+          <h2 id="studio-heading" class="section-heading">
+            Bunstack scaffolds your stack, wires the types, and ships in seconds.
+          </h2>
+          <p class="section-subcopy">
+            Pick your bundler, router, API, database, auth, and linter. Click any icon in the dock
+            to configure options, inspect the workspace tree, or preview live RPC code.
+          </p>
         </div>
 
-        <div class="builder-card">
-          <div class="builder-grid">
-            <!-- Bundler -->
-            <div class="builder-group" role="group" aria-labelledby="label-bundler">
-              <div class="builder-label-row">
-                <span id="label-bundler" class="builder-label">Bundler</span>
-                <span class="builder-hint">apps/web</span>
-              </div>
-              <div class="pill-group" data-option="bundler">
-                <button type="button" class="pill-btn" data-value="vite" aria-pressed="true">
-                  Vite
-                </button>
-                <button type="button" class="pill-btn" data-value="bun" aria-pressed="false">
-                  Bun
-                </button>
-              </div>
+        <div class="studio-window">
+          <!-- Window Titlebar + Live CLI Command Strip -->
+          <div class="studio-titlebar">
+            <div class="window-controls" aria-hidden="true">
+              <span class="window-dot window-dot--close"></span>
+              <span class="window-dot window-dot--min"></span>
+              <span class="window-dot window-dot--max"></span>
             </div>
 
-            <!-- Router -->
-            <div class="builder-group" role="group" aria-labelledby="label-router">
-              <div class="builder-label-row">
-                <span id="label-router" class="builder-label">Router</span>
-                <span class="builder-hint">React SPA</span>
-              </div>
-              <div class="pill-group" data-option="router">
-                <button
-                  type="button"
-                  class="pill-btn"
-                  data-value="tanstack-router"
-                  aria-pressed="true"
+            <span class="studio-title-label">Bunstack Studio</span>
+
+            <div class="studio-cli-strip">
+              <div class="cli-scroll">
+                <span class="cli-prompt" aria-hidden="true">$</span>
+                <code id="studio-command" class="cli-code"
+                  >bunx github:SohamShirke473/create-bunstack my-app --yes</code
                 >
-                  TanStack Router
-                </button>
-                <button
-                  type="button"
-                  class="pill-btn"
-                  data-value="react-router"
-                  aria-pressed="false"
-                >
-                  React Router
-                </button>
               </div>
-            </div>
-
-            <!-- API -->
-            <div class="builder-group" role="group" aria-labelledby="label-api">
-              <div class="builder-label-row">
-                <span id="label-api" class="builder-label">API & Typed RPC</span>
-                <span class="builder-hint">apps/api</span>
-              </div>
-              <div class="pill-group" data-option="api">
-                <button type="button" class="pill-btn" data-value="hono" aria-pressed="true">
-                  Hono <span class="pill-sub">hc</span>
-                </button>
-                <button type="button" class="pill-btn" data-value="elysia" aria-pressed="false">
-                  Elysia <span class="pill-sub">Eden</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Database -->
-            <div class="builder-group" role="group" aria-labelledby="label-database">
-              <div class="builder-label-row">
-                <span id="label-database" class="builder-label">Database & ORM</span>
-                <span class="builder-hint">packages/db</span>
-              </div>
-              <div class="pill-group" data-option="database">
-                <button
-                  type="button"
-                  class="pill-btn"
-                  data-value="postgresql"
-                  aria-pressed="true"
-                >
-                  PostgreSQL <span class="pill-sub">Drizzle</span>
-                </button>
-                <button type="button" class="pill-btn" data-value="mongodb" aria-pressed="false">
-                  MongoDB <span class="pill-sub">Mongoose</span>
-                </button>
-                <button type="button" class="pill-btn" data-value="none" aria-pressed="false">
-                  None
-                </button>
-              </div>
-            </div>
-
-            <!-- Auth -->
-            <div class="builder-group" role="group" aria-labelledby="label-auth">
-              <div class="builder-label-row">
-                <span id="label-auth" class="builder-label">Authentication</span>
-                <span class="builder-hint">packages/auth</span>
-              </div>
-              <div class="pill-group" data-option="auth">
-                <button
-                  type="button"
-                  class="pill-btn"
-                  data-value="better-auth"
-                  aria-pressed="true"
-                >
-                  Better Auth
-                </button>
-                <button type="button" class="pill-btn" data-value="clerk" aria-pressed="false">
-                  Clerk
-                </button>
-                <button type="button" class="pill-btn" data-value="none" aria-pressed="false">
-                  None
-                </button>
-              </div>
-              <p id="auth-compat-note" class="builder-note" data-visible="false">
-                Better Auth requires PostgreSQL or MongoDB.
-              </p>
-            </div>
-
-            <!-- Linter -->
-            <div class="builder-group" role="group" aria-labelledby="label-linter">
-              <div class="builder-label-row">
-                <span id="label-linter" class="builder-label">Linter & Formatter</span>
-                <span class="builder-hint">root config</span>
-              </div>
-              <div class="pill-group" data-option="linter">
-                <button type="button" class="pill-btn" data-value="biome" aria-pressed="true">
-                  Biome
-                </button>
-                <button type="button" class="pill-btn" data-value="oxlint" aria-pressed="false">
-                  Oxlint
-                </button>
-                <button type="button" class="pill-btn" data-value="eslint" aria-pressed="false">
-                  ESLint
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="builder-toggles">
-            <div class="toggle-list">
               <button
                 type="button"
-                class="toggle-chip"
-                data-toggle="shadcn"
-                aria-pressed="true"
-              >
-                <span class="toggle-indicator" aria-hidden="true"></span>
-                <span>shadcn/ui (<code class="inline-code">packages/ui</code>)</span>
-              </button>
-
-              <button
-                type="button"
-                class="toggle-chip"
-                data-toggle="docker"
-                aria-pressed="true"
-              >
-                <span class="toggle-indicator" aria-hidden="true"></span>
-                <span>Docker</span>
-              </button>
-            </div>
-
-            <button type="button" id="builder-reset" class="reset-btn">Reset defaults</button>
-          </div>
-
-          <div class="builder-terminal">
-            <div class="terminal-code-scroll">
-              <span class="command-prompt" aria-hidden="true">$</span>
-              <code id="builder-command" class="terminal-code"
-                >bunx github:SohamShirke473/create-bunstack my-app --yes</code
-              >
-            </div>
-
-            <span class="copy-wrap">
-              <button
-                type="button"
-                class="copy-button"
+                class="copy-btn"
                 command="--copy"
-                commandfor="builder-command"
-                aria-label="Copy generated stack command"
+                commandfor="studio-command"
+                data-copy-label="generated stack command"
+                aria-label="Copy generated CLI command"
               >
                 <svg
                   class="icon-copy"
-                  width="15"
-                  height="15"
+                  width="13"
+                  height="13"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -346,12 +246,12 @@ const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
                 </svg>
                 <svg
                   class="icon-check"
-                  width="15"
-                  height="15"
+                  width="13"
+                  height="13"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="2.2"
+                  stroke-width="2.3"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -360,12 +260,12 @@ const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
                 </svg>
                 <svg
                   class="icon-error"
-                  width="15"
-                  height="15"
+                  width="13"
+                  height="13"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="2.2"
+                  stroke-width="2.3"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -373,230 +273,784 @@ const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
                   <path d="M18 6 6 18" />
                   <path d="m6 6 12 12" />
                 </svg>
-                <span class="copy-label">Copy</span>
+                <span class="copy-text-default">Copy</span>
+                <span class="copy-text-copied">Copied</span>
+                <span class="copy-text-failed">Failed</span>
               </button>
-              <span class="copy-tip" role="status"></span>
-            </span>
+            </div>
+          </div>
+
+          <!-- Studio Main Body: Vertical Dock + Content Canvas -->
+          <div class="studio-body">
+            <div class="studio-dock-wrap">
+              <div
+                class="studio-dock"
+                role="tablist"
+                aria-label="Bunstack Studio views"
+                aria-orientation="vertical"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-stack"
+                  class="dock-item"
+                  data-tab="stack"
+                  aria-selected="true"
+                  aria-controls="panel-stack"
+                  tabindex="0"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="21" x2="14" y1="4" y2="4" />
+                    <line x1="10" x2="3" y1="4" y2="4" />
+                    <line x1="21" x2="12" y1="12" y2="12" />
+                    <line x1="8" x2="3" y1="12" y2="12" />
+                    <line x1="21" x2="16" y1="20" y2="20" />
+                    <line x1="12" x2="3" y1="20" y2="20" />
+                    <line x1="14" x2="14" y1="2" y2="6" />
+                    <line x1="8" x2="8" y1="10" y2="14" />
+                    <line x1="16" x2="16" y1="18" y2="22" />
+                  </svg>
+                  <span>Stack</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-files"
+                  class="dock-item"
+                  data-tab="files"
+                  aria-selected="false"
+                  aria-controls="panel-files"
+                  tabindex="-1"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                  </svg>
+                  <span>Files</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-code"
+                  class="dock-item"
+                  data-tab="code"
+                  aria-selected="false"
+                  aria-controls="panel-code"
+                  tabindex="-1"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                  <span>Code</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-run"
+                  class="dock-item"
+                  data-tab="run"
+                  aria-selected="false"
+                  aria-controls="panel-run"
+                  tabindex="-1"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="4 17 10 11 4 5" />
+                    <line x1="12" x2="20" y1="19" y2="19" />
+                  </svg>
+                  <span>Run</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="studio-canvas">
+              <div class="dock-hint-wrap" id="dock-hint" data-dismissed="false" aria-hidden="true">
+                <div class="dock-hint-inner">
+                  <span class="dock-hint">
+                    <span aria-hidden="true">←</span>
+                    <span>Click any dock view to explore</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Panel 1: Stack Configurator -->
+              <div
+                id="panel-stack"
+                class="studio-panel"
+                role="tabpanel"
+                aria-labelledby="tab-stack"
+              >
+                <div class="studio-metrics">
+                  <div class="metric-card">
+                    <span class="metric-label">Active Workspaces</span>
+                    <div class="metric-value" id="metric-workspaces-count">6 workspaces</div>
+                    <p class="metric-sub" id="metric-workspaces-list">
+                      apps/web, apps/api, shared, ui, db, auth
+                    </p>
+                  </div>
+
+                  <div class="metric-card">
+                    <span class="metric-label">Root Config Style</span>
+                    <div class="metric-value metric-value--mono">tsconfig.base.json</div>
+                    <p class="metric-sub" id="metric-root-config">
+                      Single root biome.json · zero config packages
+                    </p>
+                  </div>
+
+                  <div class="metric-card">
+                    <span class="metric-label">Verified E2E Matrix</span>
+                    <div class="metric-value">
+                      <span class="status-dot" aria-hidden="true"></span>
+                      <span>26/26 passing</span>
+                    </div>
+                    <p class="metric-sub">Typecheck, lint &amp; production build verified</p>
+                  </div>
+                </div>
+
+                <div class="config-grid">
+                  <!-- Bundler -->
+                  <div class="config-group" role="group" aria-labelledby="cfg-bundler">
+                    <div class="config-header">
+                      <span id="cfg-bundler" class="config-label">Bundler</span>
+                      <span class="config-path">apps/web</span>
+                    </div>
+                    <div class="segmented-control" data-option="bundler">
+                      <button type="button" class="seg-btn" data-value="vite" aria-pressed="true">
+                        Vite
+                      </button>
+                      <button type="button" class="seg-btn" data-value="bun" aria-pressed="false">
+                        Bun
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Router -->
+                  <div class="config-group" role="group" aria-labelledby="cfg-router">
+                    <div class="config-header">
+                      <span id="cfg-router" class="config-label">Router</span>
+                      <span class="config-path">React SPA</span>
+                    </div>
+                    <div class="segmented-control" data-option="router">
+                      <button
+                        type="button"
+                        class="seg-btn"
+                        data-value="tanstack-router"
+                        aria-pressed="true"
+                      >
+                        TanStack Router
+                      </button>
+                      <button
+                        type="button"
+                        class="seg-btn"
+                        data-value="react-router"
+                        aria-pressed="false"
+                      >
+                        React Router
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- API -->
+                  <div class="config-group" role="group" aria-labelledby="cfg-api">
+                    <div class="config-header">
+                      <span id="cfg-api" class="config-label">API &amp; Typed RPC</span>
+                      <span class="config-path">apps/api</span>
+                    </div>
+                    <div class="segmented-control" data-option="api">
+                      <button type="button" class="seg-btn" data-value="hono" aria-pressed="true">
+                        Hono <span class="seg-sub">hc</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="seg-btn"
+                        data-value="elysia"
+                        aria-pressed="false"
+                      >
+                        Elysia <span class="seg-sub">Eden</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Database -->
+                  <div class="config-group" role="group" aria-labelledby="cfg-database">
+                    <div class="config-header">
+                      <span id="cfg-database" class="config-label">Database &amp; ORM</span>
+                      <span class="config-path">packages/db</span>
+                    </div>
+                    <div class="segmented-control" data-option="database">
+                      <button
+                        type="button"
+                        class="seg-btn"
+                        data-value="postgresql"
+                        aria-pressed="true"
+                      >
+                        PostgreSQL <span class="seg-sub">Drizzle</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="seg-btn"
+                        data-value="mongodb"
+                        aria-pressed="false"
+                      >
+                        MongoDB <span class="seg-sub">Mongoose</span>
+                      </button>
+                      <button type="button" class="seg-btn" data-value="none" aria-pressed="false">
+                        None
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Auth -->
+                  <div class="config-group" role="group" aria-labelledby="cfg-auth">
+                    <div class="config-header">
+                      <span id="cfg-auth" class="config-label">Authentication</span>
+                      <span class="config-path">packages/auth</span>
+                    </div>
+                    <div class="segmented-control" data-option="auth">
+                      <button
+                        type="button"
+                        class="seg-btn"
+                        data-value="better-auth"
+                        aria-pressed="true"
+                      >
+                        Better Auth
+                      </button>
+                      <button type="button" class="seg-btn" data-value="clerk" aria-pressed="false">
+                        Clerk
+                      </button>
+                      <button type="button" class="seg-btn" data-value="none" aria-pressed="false">
+                        None
+                      </button>
+                    </div>
+                    <p id="auth-guardrail" class="guardrail-note" data-visible="false">
+                      Better Auth requires PostgreSQL or MongoDB.
+                    </p>
+                  </div>
+
+                  <!-- Linter -->
+                  <div class="config-group" role="group" aria-labelledby="cfg-linter">
+                    <div class="config-header">
+                      <span id="cfg-linter" class="config-label">Linter &amp; Formatter</span>
+                      <span class="config-path">root config</span>
+                    </div>
+                    <div class="segmented-control" data-option="linter">
+                      <button type="button" class="seg-btn" data-value="biome" aria-pressed="true">
+                        Biome
+                      </button>
+                      <button
+                        type="button"
+                        class="seg-btn"
+                        data-value="oxlint"
+                        aria-pressed="false"
+                      >
+                        Oxlint
+                      </button>
+                      <button
+                        type="button"
+                        class="seg-btn"
+                        data-value="eslint"
+                        aria-pressed="false"
+                      >
+                        ESLint
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="config-footer">
+                  <div class="switch-row">
+                    <button
+                      type="button"
+                      class="switch-pill"
+                      data-toggle="shadcn"
+                      aria-pressed="true"
+                    >
+                      <span class="switch-track" aria-hidden="true"></span>
+                      <span>shadcn/ui (packages/ui)</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      class="switch-pill"
+                      data-toggle="docker"
+                      aria-pressed="true"
+                    >
+                      <span class="switch-track" aria-hidden="true"></span>
+                      <span>Docker &amp; Compose</span>
+                    </button>
+                  </div>
+
+                  <button type="button" id="studio-reset" class="reset-link">
+                    Reset defaults
+                  </button>
+                </div>
+              </div>
+
+              <!-- Panel 2: Reactive Monorepo File Tree -->
+              <div
+                id="panel-files"
+                class="studio-panel"
+                role="tabpanel"
+                aria-labelledby="tab-files"
+                hidden
+              >
+                <div class="panel-bar">
+                  <div>
+                    <h3 class="panel-heading">Live Workspace Tree</h3>
+                    <p class="panel-sub">
+                      Updates automatically as you toggle packages, linters, or Docker in Stack.
+                    </p>
+                  </div>
+                  <div class="stack-badges" id="files-badges"></div>
+                </div>
+
+                <div class="files-layout">
+                  <div class="tree-surface">
+                    <div class="tree-surface-bar">
+                      <span>my-app/</span>
+                      <span id="tree-workspace-badge">6 workspaces</span>
+                    </div>
+                    <pre class="tree-pre"><code id="reactive-tree-code"></code></pre>
+                  </div>
+
+                  <div class="files-sidebar">
+                    <div class="files-note-card">
+                      <div class="files-note-title">Active Modules</div>
+                      <ul class="files-note-list" id="files-module-status"></ul>
+                    </div>
+
+                    <div class="files-note-card">
+                      <div class="files-note-title">Zero Config-Package Bloat</div>
+                      <p class="panel-sub" style="margin: 0; line-height: 1.55;">
+                        Every workspace extends a single root <code>tsconfig.base.json</code> and
+                        shares one root linter config. No internal <code>@repo/eslint-config</code>
+                        or <code>@repo/typescript-config</code> boilerplate.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 3: Live Typed RPC Code Preview -->
+              <div
+                id="panel-code"
+                class="studio-panel"
+                role="tabpanel"
+                aria-labelledby="tab-code"
+                hidden
+              >
+                <div class="panel-bar">
+                  <div>
+                    <h3 class="panel-heading">End-to-End Typed RPC</h3>
+                    <p class="panel-sub">
+                      Shared Zod v4 schemas in <code>@workspace/shared</code> flow straight from API
+                      routes to your React client.
+                    </p>
+                  </div>
+
+                  <div class="rpc-switcher" role="group" aria-label="Switch RPC framework preview">
+                    <button
+                      type="button"
+                      class="rpc-tab-btn"
+                      data-rpc-switch="hono"
+                      aria-pressed="true"
+                    >
+                      Hono + hc
+                    </button>
+                    <button
+                      type="button"
+                      class="rpc-tab-btn"
+                      data-rpc-switch="elysia"
+                      aria-pressed="false"
+                    >
+                      Elysia + Eden
+                    </button>
+                  </div>
+                </div>
+
+                <div class="code-split">
+                  <div class="code-pane">
+                    <div class="code-pane-header">
+                      <span class="code-filename">apps/api/src/app.ts</span>
+                      <span class="code-role-tag" id="code-api-tag">Hono Server</span>
+                    </div>
+                    <pre class="code-pre"><code id="rpc-server-code"></code></pre>
+                  </div>
+
+                  <div class="code-pane">
+                    <div class="code-pane-header">
+                      <span class="code-filename">apps/web/src/lib/api.ts</span>
+                      <span class="code-role-tag" id="code-client-tag">hc&lt;AppType&gt;</span>
+                    </div>
+                    <pre class="code-pre"><code id="rpc-client-code"></code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 4: Tailored Quickstart Runbook -->
+              <div
+                id="panel-run"
+                class="studio-panel"
+                role="tabpanel"
+                aria-labelledby="tab-run"
+                hidden
+              >
+                <div class="panel-bar">
+                  <div>
+                    <h3 class="panel-heading">Tailored Quickstart Runbook</h3>
+                    <p class="panel-sub">
+                      Exact commands for your selected stack — copy and run from your terminal.
+                    </p>
+                  </div>
+                  <div class="stack-badges" id="run-badges"></div>
+                </div>
+
+                <ol class="runbook-list" id="runbook-steps"></ol>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Feature Highlights -->
-    <section id="features" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker">Why Bunstack</span>
-            <h2 class="section-title">Opinionated where it matters, modular everywhere else</h2>
-          </div>
+    <!-- Section 3: 3-Panel Interactive Illustrated Showcase Strip -->
+    <section class="showcase-section" id="how-it-works" aria-labelledby="showcase-heading">
+      <div class="showcase-shell">
+        <div class="showcase-header">
+          <h2 id="showcase-heading" class="section-heading">
+            Built for sunlit clarity from scaffold to deploy.
+          </h2>
+          <p class="section-subcopy">
+            Every workspace, type contract, and container is pre-wired so you spend day one
+            shipping product instead of gluing configs together.
+          </p>
         </div>
 
-        <div class="features-grid">
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
-              </svg>
-            </div>
-            <h3 class="feature-title">End-to-End Type Safety</h3>
-            <p class="feature-body">
-              Hono RPC (<code class="inline-code">hc</code>) or ElysiaJS Eden Treaty paired with
-              TanStack Query and shared Zod contracts in
-              <code class="inline-code">@workspace/shared</code>.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect width="7" height="7" x="3" y="3" rx="1" />
-                <rect width="7" height="7" x="14" y="3" rx="1" />
-                <rect width="7" height="7" x="14" y="14" rx="1" />
-                <rect width="7" height="7" x="3" y="14" rx="1" />
-              </svg>
-            </div>
-            <h3 class="feature-title">Official packages/ui</h3>
-            <p class="feature-body">
-              Pre-wired <code class="inline-code">shadcn/ui</code> with Base UI and Tailwind CSS v4
-              in <code class="inline-code">packages/ui</code>. Add components with
-              <code class="inline-code">bunx shadcn@latest add</code>.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M12 20h9" />
-                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-              </svg>
-            </div>
-            <h3 class="feature-title">Root-Only Configs</h3>
-            <p class="feature-body">
-              No redundant config packages. A single
-              <code class="inline-code">tsconfig.base.json</code>,
-              <code class="inline-code">turbo.json</code>, and root Biome, Oxlint, or ESLint config
-              keep the workspace clean.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
-                />
-                <path d="m3.3 7 8.7 5 8.7-5" />
-                <path d="M12 22V12" />
-              </svg>
-            </div>
-            <h3 class="feature-title">Docker Ready & Extensible</h3>
-            <p class="feature-body">
-              Production Dockerfiles and local <code class="inline-code">docker-compose.yml</code>
-              included out of the box, with Prisma 7, Vercel, and Cloudflare targets planned next.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Architecture / File Tree -->
-    <section id="architecture" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker">Workspace Layout</span>
-            <h2 class="section-title">Clean monorepo structure from day one</h2>
-            <p class="section-desc">
-              Every app and shared package resolves cleanly through Bun workspaces and Turborepo
-              pipelines.
-            </p>
-          </div>
-        </div>
-
-        <div class="tree-layout">
-          <div class="tree-card">
-            <div class="tree-header">
-              <span class="window-dots" aria-hidden="true">
-                <span class="window-dot"></span>
-                <span class="window-dot"></span>
-                <span class="window-dot"></span>
+        <div class="showcase-strip" id="showcase-strip">
+          <!-- Panel 1: Scaffold -->
+          <button
+            type="button"
+            class="showcase-panel"
+            data-showcase-panel="scaffold"
+            data-active="true"
+            aria-expanded="true"
+          >
+            <img
+              class="showcase-img"
+              src={`${base}/images/step-scaffold.jpg`}
+              alt=""
+              width="1152"
+              height="864"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="showcase-scrim" aria-hidden="true"></span>
+            <span class="showcase-inner">
+              <span class="showcase-top">
+                <span class="showcase-step-pill">
+                  <span class="showcase-step-num">1</span>
+                  <span>Scaffold</span>
+                </span>
               </span>
-              <span class="tree-title">my-app/</span>
-            </div>
-            <pre class="tree-pre"><code><span class="tree-dir">my-app/</span>
-├── <span class="tree-dir">apps/</span>
-│   ├── <span class="tree-accent">api/</span>               <span class="tree-comment"># Hono or ElysiaJS typed API server</span>
-│   └── <span class="tree-accent">web/</span>               <span class="tree-comment"># React SPA (Vite or Bun, TanStack or React Router)</span>
-├── <span class="tree-dir">packages/</span>
-│   ├── <span class="tree-dir">ui/</span>                <span class="tree-comment"># shadcn/ui Base UI + Tailwind v4 (@workspace/ui)</span>
-│   ├── <span class="tree-dir">db/</span>                <span class="tree-comment"># Drizzle or Mongoose client & schema (@workspace/db)</span>
-│   ├── <span class="tree-dir">auth/</span>              <span class="tree-comment"># Better Auth or Clerk setup (@workspace/auth)</span>
-│   └── <span class="tree-dir">shared/</span>            <span class="tree-comment"># Shared Zod schemas & typed env (@workspace/shared)</span>
-├── docker-compose.yml     <span class="tree-comment"># Local DB & full-stack Docker services</span>
-├── turbo.json             <span class="tree-comment"># Turborepo task pipeline</span>
-├── tsconfig.base.json     <span class="tree-comment"># Shared strict TypeScript config</span>
-├── biome.json             <span class="tree-comment"># Root linter/formatter (or Oxlint / ESLint)</span>
-├── .env.example           <span class="tree-comment"># Typed environment variables template</span>
-└── package.json           <span class="tree-comment"># Bun workspaces root</span></code></pre>
-          </div>
 
-          <div class="defaults-card">
-            <div>
-              <h3 class="feature-title" style="margin-block-end: 1rem;">Fixed Foundations</h3>
-              <ul class="defaults-list">
-                <li class="defaults-item">
-                  <span class="defaults-key">Runtime</span>
-                  <span class="defaults-val">Bun + Workspaces</span>
-                </li>
-                <li class="defaults-item">
-                  <span class="defaults-key">Orchestration</span>
-                  <span class="defaults-val">Turborepo</span>
-                </li>
-                <li class="defaults-item">
-                  <span class="defaults-key">Language</span>
-                  <span class="defaults-val">TypeScript (Strict)</span>
-                </li>
-                <li class="defaults-item">
-                  <span class="defaults-key">Validation</span>
-                  <span class="defaults-val">Zod v4</span>
-                </li>
-                <li class="defaults-item">
-                  <span class="defaults-key">Data Fetching</span>
-                  <span class="defaults-val">TanStack Query + Typed RPC</span>
-                </li>
-              </ul>
-            </div>
+              <span class="showcase-bottom">
+                <span class="showcase-title">Scaffold a real monorepo</span>
 
-            <div class="roadmap-box">
-              <strong>On the roadmap:</strong> Prisma 7 ORM support, Vercel & Cloudflare deployment
-              adapters, and publishing <code class="inline-code">create-bunstack</code> to npm.
-            </div>
-          </div>
+                <span class="showcase-glass-card">
+                  <span class="glass-card-kicker">Workspace Blueprint</span>
+                  <span class="glass-checklist">
+                    <span class="glass-check-item">
+                      <span class="glass-check-mark" aria-hidden="true">✓</span>
+                      <span>Bun workspaces + Turborepo task graph</span>
+                    </span>
+                    <span class="glass-check-item">
+                      <span class="glass-check-mark" aria-hidden="true">✓</span>
+                      <span>Root tsconfig.base.json &amp; linter config</span>
+                    </span>
+                    <span class="glass-check-item">
+                      <span class="glass-check-mark" aria-hidden="true">✓</span>
+                      <span>packages/ui (Base UI + Tailwind CSS v4)</span>
+                    </span>
+                    <span class="glass-check-item">
+                      <span class="glass-check-mark" aria-hidden="true">✓</span>
+                      <span>Zero config-package bloat</span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <!-- Panel 2: Type-Safe -->
+          <button
+            type="button"
+            class="showcase-panel"
+            data-showcase-panel="types"
+            data-active="false"
+            aria-expanded="false"
+          >
+            <img
+              class="showcase-img"
+              src={`${base}/images/step-types.jpg`}
+              alt=""
+              width="1152"
+              height="864"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="showcase-scrim" aria-hidden="true"></span>
+            <span class="showcase-inner">
+              <span class="showcase-top">
+                <span class="showcase-step-pill">
+                  <span class="showcase-step-num">2</span>
+                  <span>Type-Safe</span>
+                </span>
+              </span>
+
+              <span class="showcase-bottom">
+                <span class="showcase-title">Wire types end to end</span>
+
+                <span class="showcase-glass-card">
+                  <span class="glass-card-kicker">Zero-Codegen Type Flow</span>
+                  <span class="glass-pipeline">
+                    <span class="pipeline-node">
+                      <span class="pipeline-pkg">packages/shared</span>
+                      <span class="pipeline-detail">Zod v4 schemas &amp; env</span>
+                    </span>
+                    <span class="pipeline-node">
+                      <span class="pipeline-pkg">apps/api</span>
+                      <span class="pipeline-detail">Hono / Elysia typed routes</span>
+                    </span>
+                    <span class="pipeline-node">
+                      <span class="pipeline-pkg">apps/web</span>
+                      <span class="pipeline-detail">TanStack Query + hc / Eden Treaty</span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <!-- Panel 3: Ship -->
+          <button
+            type="button"
+            class="showcase-panel"
+            data-showcase-panel="ship"
+            data-active="false"
+            aria-expanded="false"
+          >
+            <img
+              class="showcase-img"
+              src={`${base}/images/step-ship.jpg`}
+              alt=""
+              width="1152"
+              height="864"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="showcase-scrim" aria-hidden="true"></span>
+            <span class="showcase-inner">
+              <span class="showcase-top">
+                <span class="showcase-step-pill">
+                  <span class="showcase-step-num">3</span>
+                  <span>Ship</span>
+                </span>
+              </span>
+
+              <span class="showcase-bottom">
+                <span class="showcase-title">Deploy cleanly anywhere</span>
+
+                <span class="showcase-glass-card">
+                  <span class="glass-card-kicker">Production Ready</span>
+                  <span class="glass-checklist">
+                    <span class="glass-check-item">
+                      <span class="glass-check-mark" aria-hidden="true">✓</span>
+                      <span>turbo@2 prune multi-stage Dockerfiles</span>
+                    </span>
+                    <span class="glass-check-item">
+                      <span class="glass-check-mark" aria-hidden="true">✓</span>
+                      <span>Nginx SPA + /api/ reverse proxy</span>
+                    </span>
+                    <span class="glass-check-item">
+                      <span class="glass-check-mark" aria-hidden="true">✓</span>
+                      <span>Postgres &amp; MongoDB Compose healthchecks</span>
+                    </span>
+                    <span class="glass-check-item">
+                      <span class="glass-check-mark" aria-hidden="true">✓</span>
+                      <span>Roadmap: Prisma 7, Vercel &amp; Cloudflare</span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </button>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p style="margin: 0;">
-        MIT License · Generated using AI · npm publishing planned for the future.
-      </p>
-      <div class="footer-links">
-        <a href={repoUrl} target="_blank" rel="noreferrer">GitHub</a>
-        <a href={`${repoUrl}/blob/main/LICENSE`} target="_blank" rel="noreferrer">License</a>
+  <!-- Section 4: Minimal Sunlit Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#hero" class="footer-wordmark">Bunstack</a>
+
+        <div class="footer-cmd-pill">
+          <div class="cli-scroll">
+            <span class="cli-prompt" aria-hidden="true">$</span>
+            <code id="footer-command" class="cli-code">{quickstartCmd}</code>
+          </div>
+          <button
+            type="button"
+            class="copy-btn"
+            command="--copy"
+            commandfor="footer-command"
+            data-copy-label="quickstart CLI command"
+            aria-label="Copy quickstart CLI command"
+          >
+            <svg
+              class="icon-copy"
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+            <svg
+              class="icon-check"
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            <svg
+              class="icon-error"
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+            <span class="copy-text-default">Copy</span>
+            <span class="copy-text-copied">Copied</span>
+            <span class="copy-text-failed">Failed</span>
+          </button>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer">
+          <a href={repoUrl} target="_blank" rel="noreferrer">GitHub</a>
+          <a href={`${repoUrl}#readme`} target="_blank" rel="noreferrer">README</a>
+          <a href={`${repoUrl}/blob/main/LICENSE`} target="_blank" rel="noreferrer">MIT License</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>This project was generated using AI · npm publish planned for the future.</span>
+        <span>Bun ≥ 1.2 · Turborepo · Strict TypeScript</span>
       </div>
     </div>
   </footer>
 
   <script>
-    // --- Accessible Copy Button (Invoker Commands + progressive fallback) ---
+    // =========================================================================
+    // 1. Sticky Navbar Scroll Transition via IntersectionObserver
+    // =========================================================================
+    const siteHeader = document.getElementById("site-header");
+    const heroSection = document.getElementById("hero");
+
+    if (siteHeader && heroSection && "IntersectionObserver" in window) {
+      const headerObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          siteHeader.classList.toggle("is-scrolled", !entry.isIntersecting);
+        },
+        {
+          threshold: 0,
+          rootMargin: "-76px 0px 0px 0px",
+        },
+      );
+      headerObserver.observe(heroSection);
+    }
+
+    // =========================================================================
+    // 2. Accessible Copy System (Invoker Commands + Fallback + Single Live Region)
+    // =========================================================================
+    const copyLiveRegion = document.getElementById("copy-live-region");
     const copyTimers = new WeakMap<HTMLButtonElement, number>();
     let lastAnnouncement = "";
 
     function legacyCopy(text: string): boolean {
-      const previousFocus = document.activeElement as HTMLElement | null;
+      const previousFocus = document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
       const field = document.createElement("textarea");
       field.value = text;
       field.setAttribute("readonly", "");
-      field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+      field.style.cssText = "position:fixed;inset-block-start:0;opacity:0;pointer-events:none;";
       document.body.append(field);
       field.select();
       try {
@@ -608,47 +1062,51 @@ const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
     }
 
     function reportCopy(button: HTMLButtonElement, ok: boolean): void {
-      const tip = button.nextElementSibling;
-      const existing = copyTimers.get(button);
-      if (existing !== undefined) window.clearTimeout(existing);
+      const existingTimer = copyTimers.get(button);
+      if (existingTimer !== undefined) {
+        window.clearTimeout(existingTimer);
+      }
 
       button.removeAttribute("data-copied");
       button.removeAttribute("data-failed");
-
-      let message = ok ? "Copied" : "Copy failed";
-      if (message === lastAnnouncement) {
-        message += "\u00A0";
-      }
-      lastAnnouncement = message;
-
-      if (tip) tip.textContent = "";
       void button.offsetWidth;
       button.setAttribute(ok ? "data-copied" : "data-failed", "");
 
-      requestAnimationFrame(() => {
-        if (tip) tip.textContent = message;
-      });
+      const label = button.dataset.copyLabel ?? "command";
+      let announcement = ok ? `Copied ${label} to clipboard` : `Failed to copy ${label}`;
+      if (announcement === lastAnnouncement) {
+        announcement += "\u00A0";
+      }
+      lastAnnouncement = announcement;
+
+      if (copyLiveRegion) {
+        copyLiveRegion.textContent = "";
+        requestAnimationFrame(() => {
+          copyLiveRegion.textContent = announcement;
+        });
+      }
 
       const timer = window.setTimeout(() => {
         button.removeAttribute("data-copied");
         button.removeAttribute("data-failed");
-        if (tip) tip.textContent = "";
       }, 2000);
       copyTimers.set(button, timer);
     }
 
-    async function copyTarget(button: HTMLButtonElement, target: HTMLElement): Promise<void> {
+    async function performCopy(button: HTMLButtonElement, target: HTMLElement): Promise<void> {
       const text =
         target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement
           ? target.value
-          : target.innerText.trim();
+          : target.textContent?.trim() ?? "";
       if (!text) return;
 
       try {
         try {
           await navigator.clipboard.writeText(text);
         } catch {
-          if (!legacyCopy(text)) throw new Error("Copy failed");
+          if (!legacyCopy(text)) {
+            throw new Error("Clipboard fallback failed");
+          }
         }
         reportCopy(button, true);
       } catch {
@@ -670,7 +1128,7 @@ const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
             cmdEvent.source instanceof HTMLButtonElement &&
             cmdEvent.target instanceof HTMLElement
           ) {
-            void copyTarget(cmdEvent.source, cmdEvent.target);
+            void performCopy(cmdEvent.source, cmdEvent.target);
           }
         },
         true,
@@ -678,28 +1136,40 @@ const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
     } else {
       document.addEventListener("click", (event) => {
         if (event.defaultPrevented) return;
-        const targetEl = event.target;
-        if (!(targetEl instanceof Element)) return;
-        const button = targetEl.closest<HTMLButtonElement>('button[command^="--copy"]');
+        const targetNode = event.target;
+        if (!(targetNode instanceof Element)) return;
+        const button = targetNode.closest<HTMLButtonElement>('button[command^="--copy"]');
         if (!button) return;
         const targetId = button.getAttribute("commandfor");
         if (!targetId) return;
-        const target = document.getElementById(targetId);
-        if (target) void copyTarget(button, target);
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          void performCopy(button, targetEl);
+        }
       });
     }
 
-    // --- Interactive Stack Builder ---
-    type StackState = {
-      bundler: "vite" | "bun";
-      router: "tanstack-router" | "react-router";
-      api: "hono" | "elysia";
-      database: "postgresql" | "mongodb" | "none";
-      auth: "better-auth" | "clerk" | "none";
-      linter: "biome" | "oxlint" | "eslint";
+    // =========================================================================
+    // 3. Bunstack Studio State, Reactive Tree, Live RPC Code & Quickstart Runbook
+    // =========================================================================
+    type Bundler = "vite" | "bun";
+    type Router = "tanstack-router" | "react-router";
+    type ApiFramework = "hono" | "elysia";
+    type Database = "postgresql" | "mongodb" | "none";
+    type Auth = "better-auth" | "clerk" | "none";
+    type Linter = "biome" | "oxlint" | "eslint";
+    type StudioTab = "stack" | "files" | "code" | "run";
+
+    interface StackState {
+      bundler: Bundler;
+      router: Router;
+      api: ApiFramework;
+      database: Database;
+      auth: Auth;
+      linter: Linter;
       shadcn: boolean;
       docker: boolean;
-    };
+    }
 
     const DEFAULTS: StackState = {
       bundler: "vite",
@@ -714,9 +1184,31 @@ const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
 
     const state: StackState = { ...DEFAULTS };
 
-    const commandOutput = document.getElementById("builder-command");
-    const authCompatNote = document.getElementById("auth-compat-note");
-    const resetBtn = document.getElementById("builder-reset");
+    const studioCommandEl = document.getElementById("studio-command");
+    const authGuardrailEl = document.getElementById("auth-guardrail");
+    const metricWorkspacesCountEl = document.getElementById("metric-workspaces-count");
+    const metricWorkspacesListEl = document.getElementById("metric-workspaces-list");
+    const metricRootConfigEl = document.getElementById("metric-root-config");
+    const treeWorkspaceBadgeEl = document.getElementById("tree-workspace-badge");
+    const reactiveTreeEl = document.getElementById("reactive-tree-code");
+    const filesBadgesEl = document.getElementById("files-badges");
+    const filesModuleStatusEl = document.getElementById("files-module-status");
+    const codeApiTagEl = document.getElementById("code-api-tag");
+    const codeClientTagEl = document.getElementById("code-client-tag");
+    const rpcServerCodeEl = document.getElementById("rpc-server-code");
+    const rpcClientCodeEl = document.getElementById("rpc-client-code");
+    const runBadgesEl = document.getElementById("run-badges");
+    const runbookStepsEl = document.getElementById("runbook-steps");
+    const resetBtn = document.getElementById("studio-reset");
+    const dockHintEl = document.getElementById("dock-hint");
+
+    function escapeHtml(raw: string): string {
+      return raw
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
 
     function buildCommand(s: StackState): string {
       const parts = ["bunx", "github:SohamShirke473/create-bunstack", "my-app"];
@@ -743,41 +1235,524 @@ const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
       return parts.join(" ");
     }
 
-    function syncBuilderUI(): void {
+    function getActiveWorkspaces(s: StackState): string[] {
+      const list = ["apps/web", "apps/api", "shared"];
+      if (s.shadcn) list.push("ui");
+      if (s.database !== "none") list.push("db");
+      if (s.auth !== "none") list.push("auth");
+      return list;
+    }
+
+    function getRootLinterSummary(linter: Linter): string {
+      if (linter === "biome") return "Single root biome.json · zero config packages";
+      if (linter === "oxlint") return "Root .oxlintrc.json + .oxfmtrc.json · zero config packages";
+      return "Root eslint.config.js + .prettierrc · zero config packages";
+    }
+
+    function renderStackBadges(s: StackState): string {
+      const labels: string[] = [
+        s.bundler === "vite" ? "Vite" : "Bun Bundler",
+        s.router === "tanstack-router" ? "TanStack Router" : "React Router",
+        s.api === "hono" ? "Hono" : "Elysia",
+        s.database === "postgresql"
+          ? "PostgreSQL"
+          : s.database === "mongodb"
+            ? "MongoDB"
+            : "In-Memory",
+        s.auth === "better-auth" ? "Better Auth" : s.auth === "clerk" ? "Clerk" : "No Auth",
+      ];
+      return labels.map((l) => `<span class="stack-badge">${escapeHtml(l)}</span>`).join("");
+    }
+
+    function renderFileTreeHtml(s: StackState): string {
+      const lines: string[] = [];
+      const pad = (text: string, comment: string): string => {
+        const plainLength = text.replace(/<[^>]+>/g, "").length;
+        const spaces = " ".repeat(Math.max(2, 31 - plainLength));
+        return `${text}${spaces}<span class="t-comment"># ${escapeHtml(comment)}</span>`;
+      };
+
+      lines.push(`<span class="t-dir">my-app/</span>`);
+      lines.push(`├── <span class="t-dir">apps/</span>`);
+      lines.push(
+        pad(
+          `│   ├── <span class="t-app">api/</span>`,
+          s.api === "hono" ? "Hono typed API server" : "ElysiaJS typed API server",
+        ),
+      );
+      lines.push(`│   │   ├── <span class="t-file">src/app.ts</span>`);
+      if (s.database === "none") {
+        lines.push(`│   │   ├── <span class="t-file">src/store.ts</span>`);
+      }
+      if (s.docker) {
+        lines.push(`│   │   ├── <span class="t-file">Dockerfile</span>`);
+      }
+      lines.push(`│   │   └── <span class="t-file">src/index.ts</span>`);
+
+      lines.push(
+        pad(
+          `│   └── <span class="t-app">web/</span>`,
+          `${s.bundler === "vite" ? "Vite" : "Bun"} + ${
+            s.router === "tanstack-router" ? "TanStack Router" : "React Router"
+          }`,
+        ),
+      );
+      lines.push(
+        pad(
+          `│       ├── <span class="t-file">src/lib/api.ts</span>`,
+          s.api === "hono" ? "Hono hc<AppType> RPC client" : "Eden treaty<App> RPC client",
+        ),
+      );
+      lines.push(
+        `│       ├── <span class="t-file">${
+          s.bundler === "vite" ? "vite.config.ts" : "bun.server.ts"
+        }</span>`,
+      );
+      if (s.docker) {
+        lines.push(`│       ├── <span class="t-file">Dockerfile</span>`);
+        lines.push(`│       ├── <span class="t-file">nginx.conf</span>`);
+      }
+      lines.push(
+        `│       └── <span class="t-file">${
+          s.router === "tanstack-router" ? "src/routes/" : "src/router.tsx"
+        }</span>`,
+      );
+
+      // Packages
+      const pkgEntries: Array<{ name: string; comment: string; children: string[] }> = [
+        {
+          name: "shared/",
+          comment: "Zod v4 schemas & typed env (@workspace/shared)",
+          children: ["src/schemas.ts", "src/env.ts"],
+        },
+      ];
+
+      if (s.shadcn) {
+        pkgEntries.push({
+          name: "ui/",
+          comment: "shadcn/ui Base UI + Tailwind v4 (@workspace/ui)",
+          children: ["src/components/button.tsx", "src/styles/globals.css"],
+        });
+      }
+
+      if (s.database === "postgresql") {
+        pkgEntries.push({
+          name: "db/",
+          comment: "Drizzle ORM + PostgreSQL (@workspace/db)",
+          children: ["drizzle.config.ts", "src/schema.ts"],
+        });
+      } else if (s.database === "mongodb") {
+        pkgEntries.push({
+          name: "db/",
+          comment: "Mongoose + MongoDB (@workspace/db)",
+          children: ["src/client.ts", "src/models.ts"],
+        });
+      }
+
+      if (s.auth === "better-auth") {
+        pkgEntries.push({
+          name: "auth/",
+          comment: "Better Auth server & client (@workspace/auth)",
+          children: ["src/server.ts", "src/client.ts"],
+        });
+      } else if (s.auth === "clerk") {
+        pkgEntries.push({
+          name: "auth/",
+          comment: "Clerk React & API verification (@workspace/auth)",
+          children: ["src/server.ts", "src/client.tsx"],
+        });
+      }
+
+      lines.push(`├── <span class="t-dir">packages/</span>`);
+      pkgEntries.forEach((pkg, idx) => {
+        const isLastPkg = idx === pkgEntries.length - 1;
+        const branch = isLastPkg ? "└──" : "├──";
+        const cont = isLastPkg ? "    " : "│   ";
+        lines.push(pad(`│   ${branch} <span class="t-pkg">${pkg.name}</span>`, pkg.comment));
+        pkg.children.forEach((child, cIdx) => {
+          const cBranch = cIdx === pkg.children.length - 1 ? "└──" : "├──";
+          lines.push(`│   ${cont}${cBranch} <span class="t-file">${child}</span>`);
+        });
+      });
+
+      // Root files
+      const rootFiles: Array<{ file: string; comment: string }> = [];
+      if (s.docker) {
+        rootFiles.push({
+          file: "docker-compose.yml",
+          comment: "Multi-stage Docker & local DB services",
+        });
+      }
+      rootFiles.push({ file: "turbo.json", comment: "Turborepo task pipeline" });
+      rootFiles.push({ file: "tsconfig.base.json", comment: "Strict shared TypeScript config" });
+
+      if (s.linter === "biome") {
+        rootFiles.push({ file: "biome.json", comment: "Root Biome linter & formatter" });
+      } else if (s.linter === "oxlint") {
+        rootFiles.push({ file: ".oxlintrc.json", comment: "Root Oxlint configuration" });
+        rootFiles.push({ file: ".oxfmtrc.json", comment: "Root Oxfmt formatter config" });
+      } else {
+        rootFiles.push({ file: "eslint.config.js", comment: "Root ESLint flat config" });
+        rootFiles.push({ file: ".prettierrc", comment: "Root Prettier config" });
+      }
+
+      rootFiles.push({ file: ".env.example", comment: "Typed environment template" });
+      rootFiles.push({ file: "package.json", comment: "Bun workspaces root" });
+
+      rootFiles.forEach((rf, idx) => {
+        const branch = idx === rootFiles.length - 1 ? "└──" : "├──";
+        lines.push(pad(`${branch} <span class="t-file">${rf.file}</span>`, rf.comment));
+      });
+
+      return lines.join("\n");
+    }
+
+    function renderModuleStatusHtml(s: StackState): string {
+      const rows: Array<{ label: string; active: boolean; text: string }> = [
+        { label: "packages/ui", active: s.shadcn, text: s.shadcn ? "Included" : "Skipped" },
+        {
+          label: "packages/db",
+          active: s.database !== "none",
+          text:
+            s.database === "postgresql"
+              ? "Drizzle"
+              : s.database === "mongodb"
+                ? "Mongoose"
+                : "In-memory",
+        },
+        {
+          label: "packages/auth",
+          active: s.auth !== "none",
+          text:
+            s.auth === "better-auth"
+              ? "Better Auth"
+              : s.auth === "clerk"
+                ? "Clerk"
+                : "Skipped",
+        },
+        {
+          label: "Docker & Compose",
+          active: s.docker,
+          text: s.docker ? "Included" : "Skipped",
+        },
+        {
+          label: "Root Linter",
+          active: true,
+          text:
+            s.linter === "biome"
+              ? "biome.json"
+              : s.linter === "oxlint"
+                ? ".oxlintrc.json"
+                : "eslint.config.js",
+        },
+      ];
+
+      return rows
+        .map(
+          (row) =>
+            `<li class="files-note-item"><span>${escapeHtml(row.label)}</span><span class="${
+              row.active ? "files-pill-on" : "files-pill-off"
+            }">${escapeHtml(row.text)}</span></li>`,
+        )
+        .join("");
+    }
+
+    function renderRpcCode(s: StackState): { server: string; client: string } {
+      const dbSource = s.database !== "none" ? "@workspace/db" : "./store";
+
+      if (s.api === "hono") {
+        const server = `<span class="syn-kw">import</span> { zValidator } <span class="syn-kw">from</span> <span class="syn-str">"@hono/zod-validator"</span>;
+<span class="syn-kw">import</span> { createItem, listItems } <span class="syn-kw">from</span> <span class="syn-str">"${dbSource}"</span>;
+<span class="syn-kw">import</span> { createItemInputSchema } <span class="syn-kw">from</span> <span class="syn-str">"@workspace/shared"</span>;
+<span class="syn-kw">import</span> { <span class="syn-type">Hono</span> } <span class="syn-kw">from</span> <span class="syn-str">"hono"</span>;
+
+<span class="syn-kw">export const</span> app = <span class="syn-kw">new</span> <span class="syn-type">Hono</span>()
+  .<span class="syn-fn">get</span>(<span class="syn-str">"/api/items"</span>, <span class="syn-kw">async</span> (c) =&gt; {
+    <span class="syn-kw">const</span> items = <span class="syn-kw">await</span> <span class="syn-fn">listItems</span>();
+    <span class="syn-kw">return</span> c.<span class="syn-fn">json</span>({ items });
+  })
+  .<span class="syn-fn">post</span>(
+    <span class="syn-str">"/api/items"</span>,
+    <span class="syn-fn">zValidator</span>(<span class="syn-str">"json"</span>, createItemInputSchema),
+    <span class="syn-kw">async</span> (c) =&gt; {
+      <span class="syn-kw">const</span> input = c.req.<span class="syn-fn">valid</span>(<span class="syn-str">"json"</span>);
+      <span class="syn-kw">const</span> item = <span class="syn-kw">await</span> <span class="syn-fn">createItem</span>(input);
+      <span class="syn-kw">return</span> c.<span class="syn-fn">json</span>({ item }, 201);
+    },
+  );
+
+<span class="syn-kw">export type</span> <span class="syn-type">AppType</span> = <span class="syn-kw">typeof</span> app;`;
+
+        const client = `<span class="syn-kw">import type</span> { <span class="syn-type">AppType</span> } <span class="syn-kw">from</span> <span class="syn-str">"@workspace/api/types"</span>;
+<span class="syn-kw">import type</span> { <span class="syn-type">CreateItemInput</span>, <span class="syn-type">Item</span> } <span class="syn-kw">from</span> <span class="syn-str">"@workspace/shared"</span>;
+<span class="syn-kw">import</span> { hc } <span class="syn-kw">from</span> <span class="syn-str">"hono/client"</span>;
+<span class="syn-kw">import</span> { getApiBaseUrl } <span class="syn-kw">from</span> <span class="syn-str">"../env"</span>;
+
+<span class="syn-kw">export const</span> apiClient = <span class="syn-fn">hc</span>&lt;<span class="syn-type">AppType</span>&gt;(<span class="syn-fn">getApiBaseUrl</span>(), {
+  init: { credentials: <span class="syn-str">"include"</span> },
+});
+
+<span class="syn-kw">export async function</span> <span class="syn-fn">fetchItems</span>(): <span class="syn-type">Promise</span>&lt;<span class="syn-type">Item</span>[]&gt; {
+  <span class="syn-kw">const</span> res = <span class="syn-kw">await</span> apiClient.api.items.<span class="syn-fn">$get</span>();
+  <span class="syn-kw">const</span> data = (<span class="syn-kw">await</span> res.<span class="syn-fn">json</span>()) <span class="syn-kw">as</span> { items: <span class="syn-type">Item</span>[] };
+  <span class="syn-kw">return</span> data.items;
+}
+
+<span class="syn-kw">export async function</span> <span class="syn-fn">createItemRequest</span>(
+  input: <span class="syn-type">CreateItemInput</span>,
+): <span class="syn-type">Promise</span>&lt;<span class="syn-type">Item</span>&gt; {
+  <span class="syn-kw">const</span> res = <span class="syn-kw">await</span> apiClient.api.items.<span class="syn-fn">$post</span>({ json: input });
+  <span class="syn-kw">const</span> data = (<span class="syn-kw">await</span> res.<span class="syn-fn">json</span>()) <span class="syn-kw">as</span> { item: <span class="syn-type">Item</span> };
+  <span class="syn-kw">return</span> data.item;
+}`;
+
+        return { server, client };
+      }
+
+      const server = `<span class="syn-kw">import</span> { createItem, listItems } <span class="syn-kw">from</span> <span class="syn-str">"${dbSource}"</span>;
+<span class="syn-kw">import</span> { createItemInputSchema } <span class="syn-kw">from</span> <span class="syn-str">"@workspace/shared"</span>;
+<span class="syn-kw">import</span> { <span class="syn-type">Elysia</span> } <span class="syn-kw">from</span> <span class="syn-str">"elysia"</span>;
+
+<span class="syn-kw">export const</span> app = <span class="syn-kw">new</span> <span class="syn-type">Elysia</span>()
+  .<span class="syn-fn">get</span>(<span class="syn-str">"/api/items"</span>, <span class="syn-kw">async</span> () =&gt; {
+    <span class="syn-kw">const</span> items = <span class="syn-kw">await</span> <span class="syn-fn">listItems</span>();
+    <span class="syn-kw">return</span> { items };
+  })
+  .<span class="syn-fn">post</span>(
+    <span class="syn-str">"/api/items"</span>,
+    <span class="syn-kw">async</span> ({ body, set }) =&gt; {
+      <span class="syn-kw">const</span> item = <span class="syn-kw">await</span> <span class="syn-fn">createItem</span>(body);
+      set.status = 201;
+      <span class="syn-kw">return</span> { item };
+    },
+    { body: createItemInputSchema },
+  );
+
+<span class="syn-kw">export type</span> <span class="syn-type">App</span> = <span class="syn-kw">typeof</span> app;`;
+
+      const client = `<span class="syn-kw">import</span> { treaty } <span class="syn-kw">from</span> <span class="syn-str">"@elysiajs/eden"</span>;
+<span class="syn-kw">import type</span> { <span class="syn-type">App</span> } <span class="syn-kw">from</span> <span class="syn-str">"@workspace/api/types"</span>;
+<span class="syn-kw">import type</span> { <span class="syn-type">CreateItemInput</span>, <span class="syn-type">Item</span> } <span class="syn-kw">from</span> <span class="syn-str">"@workspace/shared"</span>;
+<span class="syn-kw">import</span> { getApiOrigin } <span class="syn-kw">from</span> <span class="syn-str">"../env"</span>;
+
+<span class="syn-kw">export const</span> apiClient = <span class="syn-fn">treaty</span>&lt;<span class="syn-type">App</span>&gt;(<span class="syn-fn">getApiOrigin</span>(), {
+  fetch: { credentials: <span class="syn-str">"include"</span> },
+});
+
+<span class="syn-kw">export async function</span> <span class="syn-fn">fetchItems</span>(): <span class="syn-type">Promise</span>&lt;<span class="syn-type">Item</span>[]&gt; {
+  <span class="syn-kw">const</span> { data, error } = <span class="syn-kw">await</span> apiClient.api.items.<span class="syn-fn">get</span>();
+  <span class="syn-kw">if</span> (error || !data) <span class="syn-kw">throw new</span> <span class="syn-type">Error</span>(<span class="syn-str">"Failed to fetch"</span>);
+  <span class="syn-kw">return</span> data.items;
+}
+
+<span class="syn-kw">export async function</span> <span class="syn-fn">createItemRequest</span>(
+  input: <span class="syn-type">CreateItemInput</span>,
+): <span class="syn-type">Promise</span>&lt;<span class="syn-type">Item</span>&gt; {
+  <span class="syn-kw">const</span> { data, error } = <span class="syn-kw">await</span> apiClient.api.items.<span class="syn-fn">post</span>(input);
+  <span class="syn-kw">if</span> (error || !data) <span class="syn-kw">throw new</span> <span class="syn-type">Error</span>(<span class="syn-str">"Failed to create"</span>);
+  <span class="syn-kw">return</span> data.item;
+}`;
+
+      return { server, client };
+    }
+
+    function renderRunbookHtml(s: StackState, cliCommand: string): string {
+      interface RunStep {
+        id: string;
+        title: string;
+        desc: string;
+        cmd: string;
+      }
+
+      const envHintParts: string[] = [];
+      if (s.database === "postgresql") envHintParts.push("DATABASE_URL");
+      if (s.database === "mongodb") envHintParts.push("MONGODB_URI");
+      if (s.auth === "better-auth") envHintParts.push("BETTER_AUTH_SECRET");
+      if (s.auth === "clerk") {
+        envHintParts.push(
+          s.bundler === "vite" ? "VITE_CLERK_PUBLISHABLE_KEY" : "BUN_PUBLIC_CLERK_PUBLISHABLE_KEY",
+          "CLERK_SECRET_KEY",
+        );
+      }
+
+      const steps: RunStep[] = [
+        {
+          id: "run-cmd-scaffold",
+          title: "Scaffold your monorepo",
+          desc: "Generates the workspace, installs Bun dependencies, and wires all packages.",
+          cmd: cliCommand,
+        },
+        {
+          id: "run-cmd-env",
+          title: "Enter workspace & configure environment",
+          desc:
+            envHintParts.length > 0
+              ? `Fill in ${envHintParts.join(", ")} inside .env before starting.`
+              : "Copies default API and web dev ports into .env.",
+          cmd: "cd my-app && cp .env.example .env",
+        },
+      ];
+
+      if (s.docker && s.database !== "none") {
+        steps.push({
+          id: "run-cmd-db-up",
+          title:
+            s.database === "postgresql"
+              ? "Start local PostgreSQL container"
+              : "Start local MongoDB container",
+          desc: "Boots the pre-configured database service with healthchecks via Docker Compose.",
+          cmd: "bun run db:up",
+        });
+      }
+
+      if (s.database === "postgresql") {
+        steps.push({
+          id: "run-cmd-db-push",
+          title: "Push Drizzle schema to PostgreSQL",
+          desc: "Syncs tables from packages/db/src/schema.ts to your local Postgres instance.",
+          cmd: "bun run db:push",
+        });
+      }
+
+      steps.push({
+        id: "run-cmd-dev",
+        title: "Launch full-stack dev servers",
+        desc: `Starts Turborepo dev: Web on http://localhost:${
+          s.bundler === "vite" ? "5173" : "3000"
+        } and API on http://localhost:3001/api/health.`,
+        cmd: "bun run dev",
+      });
+
+      const copySvg = `<svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><svg class="icon-error" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="copy-text-default">Copy</span><span class="copy-text-copied">Copied</span><span class="copy-text-failed">Failed</span>`;
+
+      return steps
+        .map(
+          (step, idx) => `
+          <li class="runbook-step">
+            <span class="runbook-num" aria-hidden="true">${idx + 1}</span>
+            <div class="runbook-body">
+              <div class="runbook-title">${escapeHtml(step.title)}</div>
+              <p class="runbook-desc">${escapeHtml(step.desc)}</p>
+              <div class="runbook-cmd-row">
+                <code id="${step.id}" class="runbook-cmd-code">${escapeHtml(step.cmd)}</code>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  command="--copy"
+                  commandfor="${step.id}"
+                  data-copy-label="step ${idx + 1} command"
+                  aria-label="Copy step ${idx + 1} command"
+                >${copySvg}</button>
+              </div>
+            </div>
+          </li>`,
+        )
+        .join("");
+    }
+
+    function syncStudio(): void {
       const noDb = state.database === "none";
       if (noDb && state.auth === "better-auth") {
         state.auth = "none";
       }
 
+      // Sync segmented option pills
       document.querySelectorAll<HTMLElement>("[data-option]").forEach((group) => {
-        const optionKey = group.dataset.option as keyof StackState | undefined;
-        if (!optionKey) return;
+        const key = group.dataset.option as
+          | "bundler"
+          | "router"
+          | "api"
+          | "database"
+          | "auth"
+          | "linter"
+          | undefined;
+        if (!key) return;
 
-        group.querySelectorAll<HTMLButtonElement>(".pill-btn").forEach((btn) => {
+        group.querySelectorAll<HTMLButtonElement>(".seg-btn").forEach((btn) => {
           const val = btn.dataset.value;
-          const isBetterAuthDisabled = optionKey === "auth" && val === "better-auth" && noDb;
-          btn.disabled = isBetterAuthDisabled;
-          btn.setAttribute("aria-pressed", String(state[optionKey] === val));
+          const disableBetterAuth = key === "auth" && val === "better-auth" && noDb;
+          btn.disabled = disableBetterAuth;
+          btn.setAttribute("aria-pressed", String(state[key] === val));
         });
       });
 
-      if (authCompatNote) {
-        authCompatNote.setAttribute("data-visible", String(noDb));
+      if (authGuardrailEl) {
+        authGuardrailEl.setAttribute("data-visible", String(noDb));
       }
 
+      // Sync feature switches
       document.querySelectorAll<HTMLButtonElement>("[data-toggle]").forEach((btn) => {
-        const toggleKey = btn.dataset.toggle as "shadcn" | "docker" | undefined;
-        if (!toggleKey) return;
-        btn.setAttribute("aria-pressed", String(state[toggleKey]));
+        const key = btn.dataset.toggle as "shadcn" | "docker" | undefined;
+        if (!key) return;
+        btn.setAttribute("aria-pressed", String(state[key]));
       });
 
-      if (commandOutput) {
-        commandOutput.textContent = buildCommand(state);
+      // Sync RPC switcher inside Code view
+      document.querySelectorAll<HTMLButtonElement>("[data-rpc-switch]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.rpcSwitch === state.api));
+      });
+
+      // Update live CLI strip
+      const cliCommand = buildCommand(state);
+      if (studioCommandEl) {
+        studioCommandEl.textContent = cliCommand;
+      }
+
+      // Update top metric cards
+      const workspaces = getActiveWorkspaces(state);
+      if (metricWorkspacesCountEl) {
+        metricWorkspacesCountEl.textContent = `${workspaces.length} workspaces`;
+      }
+      if (metricWorkspacesListEl) {
+        metricWorkspacesListEl.textContent = workspaces.join(", ");
+      }
+      if (metricRootConfigEl) {
+        metricRootConfigEl.textContent = getRootLinterSummary(state.linter);
+      }
+
+      // Update Files view
+      if (treeWorkspaceBadgeEl) {
+        treeWorkspaceBadgeEl.textContent = `${workspaces.length} workspaces`;
+      }
+      if (reactiveTreeEl) {
+        reactiveTreeEl.innerHTML = renderFileTreeHtml(state);
+      }
+      const badgesHtml = renderStackBadges(state);
+      if (filesBadgesEl) {
+        filesBadgesEl.innerHTML = badgesHtml;
+      }
+      if (filesModuleStatusEl) {
+        filesModuleStatusEl.innerHTML = renderModuleStatusHtml(state);
+      }
+
+      // Update Code view
+      const rpc = renderRpcCode(state);
+      if (codeApiTagEl) {
+        codeApiTagEl.textContent = state.api === "hono" ? "Hono Server" : "Elysia Server";
+      }
+      if (codeClientTagEl) {
+        codeClientTagEl.textContent =
+          state.api === "hono" ? "hc<AppType>" : "treaty<App>";
+      }
+      if (rpcServerCodeEl) {
+        rpcServerCodeEl.innerHTML = rpc.server;
+      }
+      if (rpcClientCodeEl) {
+        rpcClientCodeEl.innerHTML = rpc.client;
+      }
+
+      // Update Runbook view
+      if (runBadgesEl) {
+        runBadgesEl.innerHTML = badgesHtml;
+      }
+      if (runbookStepsEl) {
+        runbookStepsEl.innerHTML = renderRunbookHtml(state, cliCommand);
       }
     }
 
+    // Bind option groups
     document.querySelectorAll<HTMLElement>("[data-option]").forEach((group) => {
-      const optionKey = group.dataset.option as
+      const key = group.dataset.option as
         | "bundler"
         | "router"
         | "api"
@@ -785,34 +1760,145 @@ const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
         | "auth"
         | "linter"
         | undefined;
-      if (!optionKey) return;
+      if (!key) return;
 
       group.addEventListener("click", (event) => {
-        const target = event.target;
-        if (!(target instanceof Element)) return;
-        const btn = target.closest<HTMLButtonElement>(".pill-btn");
+        const targetEl = event.target;
+        if (!(targetEl instanceof Element)) return;
+        const btn = targetEl.closest<HTMLButtonElement>(".seg-btn");
         if (!btn || btn.disabled || !btn.dataset.value) return;
 
-        (state as Record<string, string | boolean>)[optionKey] = btn.dataset.value;
-        syncBuilderUI();
+        switch (key) {
+          case "bundler":
+            state.bundler = btn.dataset.value as Bundler;
+            break;
+          case "router":
+            state.router = btn.dataset.value as Router;
+            break;
+          case "api":
+            state.api = btn.dataset.value as ApiFramework;
+            break;
+          case "database":
+            state.database = btn.dataset.value as Database;
+            break;
+          case "auth":
+            state.auth = btn.dataset.value as Auth;
+            break;
+          case "linter":
+            state.linter = btn.dataset.value as Linter;
+            break;
+        }
+        syncStudio();
       });
     });
 
+    // Bind switches
     document.querySelectorAll<HTMLButtonElement>("[data-toggle]").forEach((btn) => {
-      const toggleKey = btn.dataset.toggle as "shadcn" | "docker" | undefined;
-      if (!toggleKey) return;
-
       btn.addEventListener("click", () => {
-        state[toggleKey] = !state[toggleKey];
-        syncBuilderUI();
+        const key = btn.dataset.toggle as "shadcn" | "docker" | undefined;
+        if (!key) return;
+        state[key] = !state[key];
+        syncStudio();
       });
     });
 
+    // Bind RPC switcher inside Code view
+    document.querySelectorAll<HTMLButtonElement>("[data-rpc-switch]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.rpcSwitch as ApiFramework | undefined;
+        if (!val) return;
+        state.api = val;
+        syncStudio();
+      });
+    });
+
+    // Reset defaults
     resetBtn?.addEventListener("click", () => {
       Object.assign(state, DEFAULTS);
-      syncBuilderUI();
+      syncStudio();
     });
 
-    syncBuilderUI();
+    // =========================================================================
+    // 4. Studio Left Vertical Dock Tabs (Click + Keyboard Arrows)
+    // =========================================================================
+    const dockTabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".dock-item[data-tab]"));
+    const studioPanels = new Map<StudioTab, HTMLElement>();
+
+    (["stack", "files", "code", "run"] as const).forEach((tabId) => {
+      const panel = document.getElementById(`panel-${tabId}`);
+      if (panel) {
+        studioPanels.set(tabId, panel);
+      }
+    });
+
+    function activateDockTab(tabId: StudioTab, focusTab = false): void {
+      if (dockHintEl) {
+        dockHintEl.setAttribute("data-dismissed", "true");
+      }
+
+      dockTabs.forEach((tab) => {
+        const isCurrent = tab.dataset.tab === tabId;
+        tab.setAttribute("aria-selected", String(isCurrent));
+        tab.tabIndex = isCurrent ? 0 : -1;
+        if (isCurrent && focusTab) {
+          tab.focus();
+        }
+      });
+
+      studioPanels.forEach((panel, key) => {
+        panel.hidden = key !== tabId;
+      });
+    }
+
+    dockTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        const tabId = tab.dataset.tab as StudioTab | undefined;
+        if (tabId) activateDockTab(tabId);
+      });
+
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex: number | null = null;
+        if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+          nextIndex = (index + 1) % dockTabs.length;
+        } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+          nextIndex = (index - 1 + dockTabs.length) % dockTabs.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = dockTabs.length - 1;
+        }
+
+        if (nextIndex !== null) {
+          event.preventDefault();
+          const nextTab = dockTabs[nextIndex];
+          const nextId = nextTab?.dataset.tab as StudioTab | undefined;
+          if (nextId) activateDockTab(nextId, true);
+        }
+      });
+    });
+
+    // =========================================================================
+    // 5. 3-Panel Interactive Illustrated Showcase Strip
+    // =========================================================================
+    const showcasePanels = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-showcase-panel]"),
+    );
+
+    function activateShowcasePanel(targetPanel: HTMLButtonElement): void {
+      showcasePanels.forEach((panel) => {
+        const isActive = panel === targetPanel;
+        panel.setAttribute("data-active", String(isActive));
+        panel.setAttribute("aria-expanded", String(isActive));
+      });
+    }
+
+    showcasePanels.forEach((panel) => {
+      panel.addEventListener("click", () => {
+        activateShowcasePanel(panel);
+      });
+    });
+
+    // Initial render
+    syncStudio();
   </script>
 </Layout>

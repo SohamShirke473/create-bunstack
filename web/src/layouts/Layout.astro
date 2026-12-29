@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  title = "create-bunstack — Full-stack Bun monorepos, scaffolded in seconds",
-  description = "A composable CLI for scaffolding production-ready Bun + Turborepo full-stack TypeScript monorepos with end-to-end typed RPC, Drizzle or Mongoose, Better Auth or Clerk, and shadcn/ui.",
+  title = "Bunstack — Scaffold entire full-stack Bun monorepos in seconds",
+  description = "Start with one command. Bun, Turborepo, end-to-end typed RPC, packages/ui, auth, and Docker — wired together cleanly.",
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -19,11 +19,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f7f7f5" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
