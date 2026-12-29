@@ -2,14 +2,16 @@
 
 A composable CLI for scaffolding production-ready **Bun + Turborepo** full-stack TypeScript monorepos with end-to-end type safety.
 
+🌐 **Website & Interactive Stack Builder:** [sohamshirke473.github.io/create-bunstack](https://sohamshirke473.github.io/create-bunstack/)
+
 > [!NOTE]
 > This codebase was generated using AI.
 
 ## Quickstart
 
-### Try Directly from GitHub (No npm Publish Required)
+### Try It Now
 
-Anyone with Bun installed can run `create-bunstack` directly from this GitHub repository:
+While we plan to publish `create-bunstack` to npm in the future, you can run it directly from GitHub today:
 
 ```bash
 bunx github:SohamShirke473/create-bunstack
@@ -21,7 +23,7 @@ Or pass a project name and flags directly:
 bunx github:SohamShirke473/create-bunstack my-app --yes
 ```
 
-_(Once published to npm, you can also run `bunx create-bunstack` or `bun create bunstack my-app`.)_
+_(Once published to npm, you will also be able to run `bunx create-bunstack` or `bun create bunstack my-app`.)_
 
 ### Non-Interactive Usage
 
