@@ -350,6 +350,7 @@ export class ProjectContext {
       const turboPath = "turbo.json";
       let baseTurbo: Record<string, unknown> = {
         $schema: "https://turbo.build/schema.json",
+        ui: "tui",
       };
       const existingTurbo = output.get(turboPath);
       if (existingTurbo !== undefined) {
