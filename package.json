@@ -22,9 +22,10 @@
     "scaffold"
   ],
   "bin": {
-    "create-bunstack": "./dist/index.js"
+    "create-bunstack": "./src/index.ts"
   },
   "files": [
+    "src",
     "dist",
     "README.md",
     "LICENSE"

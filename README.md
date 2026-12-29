@@ -2,32 +2,39 @@
 
 A composable CLI for scaffolding production-ready **Bun + Turborepo** full-stack TypeScript monorepos with end-to-end type safety.
 
+> [!NOTE]
+> This codebase was generated using AI.
+
 ## Quickstart
 
-Run interactively with Bun:
+### Try Directly from GitHub (No npm Publish Required)
+
+Anyone with Bun installed can run `create-bunstack` directly from this GitHub repository:
 
 ```bash
-bunx create-bunstack
+bunx github:SohamShirke473/create-bunstack
 ```
 
-Or using `bun create`:
+Or pass a project name and flags directly:
 
 ```bash
-bun create bunstack my-app
+bunx github:SohamShirke473/create-bunstack my-app --yes
 ```
+
+_(Once published to npm, you can also run `bunx create-bunstack` or `bun create bunstack my-app`.)_
 
 ### Non-Interactive Usage
 
 Accept the opinionated defaults (`Vite + TanStack Router + shadcn/ui + Hono + PostgreSQL/Drizzle + Better Auth + Biome + Docker`):
 
 ```bash
-bunx create-bunstack my-app --yes
+bunx github:SohamShirke473/create-bunstack my-app --yes
 ```
 
 Customize every layer with flags:
 
 ```bash
-bunx create-bunstack my-app \
+bunx github:SohamShirke473/create-bunstack my-app \
   --bundler bun \
   --router react-router \
   --api elysia \
@@ -42,7 +49,7 @@ bunx create-bunstack my-app \
 Minimal starter without a database, auth, or shadcn/ui:
 
 ```bash
-bunx create-bunstack my-minimal-app \
+bunx github:SohamShirke473/create-bunstack my-minimal-app \
   --database none \
   --auth none \
   --no-shadcn \
