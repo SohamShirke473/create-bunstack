@@ -3,7 +3,9 @@ import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { ProjectContext } from "../src/core/context.ts";
+import { scaffoldProject } from "../src/core/runner.ts";
 import { writeVirtualFs } from "../src/core/writer.ts";
+import { baseModule } from "../src/modules/base/index.ts";
 import { formatReproducibleCommand, resolveAndValidateConfig } from "../src/schema.ts";
 
 describe("resolveAndValidateConfig", () => {
@@ -426,5 +428,38 @@ describe("writeVirtualFs", () => {
     await expect(writeVirtualFs(dir, files, { overwrite: true })).rejects.toThrow(
       /outside target directory/,
     );
+  });
+
+  test("creates an initial git commit when git is enabled", async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "bunstack-git-commit-"));
+    tempDirs.push(dir);
+
+    const config = resolveAndValidateConfig({
+      projectName: "git-test-app",
+      targetDir: dir,
+      database: "none",
+      auth: "none",
+      git: true,
+      install: false,
+    });
+
+    await scaffoldProject(config, [baseModule], { overwrite: true, skipInstall: true });
+
+    const logProc = Bun.spawn(["git", "log", "-1", "--pretty=%s"], {
+      cwd: dir,
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    expect(await logProc.exited).toBe(0);
+    const subject = (await new Response(logProc.stdout).text()).trim();
+    expect(subject).toBe("chore: initial commit");
+
+    const statusProc = Bun.spawn(["git", "status", "--porcelain"], {
+      cwd: dir,
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    expect(await statusProc.exited).toBe(0);
+    expect((await new Response(statusProc.stdout).text()).trim()).toBe("");
   });
 });

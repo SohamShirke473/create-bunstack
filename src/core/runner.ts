@@ -41,6 +41,40 @@ async function runCommand(cmd: string[], cwd: string): Promise<void> {
   }
 }
 
+async function readGitConfig(key: string, cwd: string): Promise<string> {
+  const proc = Bun.spawn(["git", "config", "--get", key], {
+    cwd,
+    stdout: "pipe",
+    stderr: "ignore",
+  });
+  const exitCode = await proc.exited;
+  if (exitCode !== 0) {
+    return "";
+  }
+  return (await new Response(proc.stdout).text()).trim();
+}
+
+async function initGitWithInitialCommit(cwd: string): Promise<void> {
+  await runCommand(["git", "init"], cwd);
+  await runCommand(["git", "add", "-A"], cwd);
+
+  const [userName, userEmail] = await Promise.all([
+    readGitConfig("user.name", cwd),
+    readGitConfig("user.email", cwd),
+  ]);
+
+  const commitCmd = ["git"];
+  if (!userName) {
+    commitCmd.push("-c", "user.name=create-bunstack");
+  }
+  if (!userEmail) {
+    commitCmd.push("-c", "user.email=create-bunstack@users.noreply.github.com");
+  }
+  commitCmd.push("commit", "-m", "chore: initial commit", "--quiet");
+
+  await runCommand(commitCmd, cwd);
+}
+
 export async function scaffoldProject(
   config: ProjectConfig,
   modules: ScaffoldModule[],
@@ -64,14 +98,14 @@ export async function scaffoldProject(
   });
   options?.onFilesWritten?.(filesWritten);
 
-  if (config.git && !options?.skipGit) {
-    options?.onStep?.("Initializing git repository...");
-    await runCommand(["git", "init"], config.targetDir);
-  }
-
   if (config.install && !options?.skipInstall) {
     options?.onStep?.("Installing dependencies...");
     await runCommand(["bun", "install"], config.targetDir);
+  }
+
+  if (config.git && !options?.skipGit) {
+    options?.onStep?.("Initializing git repository and creating initial commit...");
+    await initGitWithInitialCommit(config.targetDir);
   }
 
   return {
