@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "Scaffold a production-ready Bun + Turborepo full-stack TypeScript monorepo",
   "license": "MIT",
+  "author": "Soham Shirke",
+  "homepage": "https://sohamshirke473.github.io/create-bunstack/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SohamShirke473/create-bunstack.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SohamShirke473/create-bunstack/issues"
+  },
   "type": "module",
   "keywords": [
     "bun",
@@ -22,10 +31,9 @@
     "scaffold"
   ],
   "bin": {
-    "create-bunstack": "./src/index.ts"
+    "create-bunstack": "dist/index.js"
   },
   "files": [
-    "src",
     "dist",
     "README.md",
     "LICENSE"
@@ -35,7 +43,7 @@
   },
   "scripts": {
     "dev": "bun run src/index.ts",
-    "build": "bun build src/index.ts --outdir dist --target bun",
+    "build": "bun build src/index.ts --outdir dist --target bun && chmod +x dist/index.js",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "format": "biome format --write .",

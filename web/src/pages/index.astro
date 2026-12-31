@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const repoUrl = "https://github.com/SohamShirke473/create-bunstack";
-const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
+const quickstartCmd = "bunx create-bunstack";
 ---
 
 <Layout>
@@ -185,7 +185,7 @@ const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
       <div class="hero-bottom">
         <a href="#studio" class="hero-status-pill">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>Built with AI · Planning npm publish soon <span aria-hidden="true">↓</span></span>
+          <span>Live on npm · Built with AI <span aria-hidden="true">↓</span></span>
         </a>
       </div>
     </section>
@@ -218,7 +218,7 @@ const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
               <div class="cli-scroll">
                 <span class="cli-prompt" aria-hidden="true">$</span>
                 <code id="studio-command" class="cli-code"
-                  >bunx github:SohamShirke473/create-bunstack my-app --yes</code
+                  >bunx create-bunstack my-app --yes</code
                 >
               </div>
               <button
@@ -1008,7 +1008,7 @@ const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
       </div>
 
       <div class="footer-bottom">
-        <span>This project was generated using AI · npm publish planned for the future.</span>
+        <span>This project was generated using AI · Live on npm as create-bunstack.</span>
         <span>Bun ≥ 1.2 · Turborepo · Strict TypeScript</span>
       </div>
     </div>
@@ -1211,7 +1211,7 @@ const quickstartCmd = "bunx github:SohamShirke473/create-bunstack";
     }
 
     function buildCommand(s: StackState): string {
-      const parts = ["bunx", "github:SohamShirke473/create-bunstack", "my-app"];
+      const parts = ["bunx", "create-bunstack", "my-app"];
 
       if (s.bundler !== DEFAULTS.bundler) parts.push("--bundler", s.bundler);
       if (s.router !== DEFAULTS.router) parts.push("--router", s.router);
