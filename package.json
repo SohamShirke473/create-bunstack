@@ -1,6 +1,6 @@
 {
   "name": "create-bunstack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Scaffold a production-ready Bun + Turborepo full-stack TypeScript monorepo",
   "license": "MIT",
   "author": "Soham Shirke",
