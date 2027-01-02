@@ -15,9 +15,10 @@ function formatDatabaseLabel(ctx: ProjectContext): string {
   if (database === "none") {
     return "In-memory";
   }
-  const dbName = database === "postgresql" ? "PostgreSQL" : "MongoDB";
+  const dbName =
+    database === "postgresql" ? "PostgreSQL" : database === "sqlite" ? "SQLite" : "MongoDB";
   const ormName = orm === "drizzle" ? "Drizzle" : "Mongoose";
-  return `${dbName} + ${ormName}`;
+  return `${dbName} (${ormName})`;
 }
 
 function formatAuthLabel(ctx: ProjectContext): string {

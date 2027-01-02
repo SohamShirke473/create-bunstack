@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
-import { mkdtemp, readdir, rm } from "node:fs/promises";
+import { copyFile, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { scaffoldProject } from "../src/core/runner.ts";
@@ -131,6 +131,19 @@ const MATRIX: MatrixCase[] = [
     linter: "biome",
     deploy: [],
   },
+  {
+    label:
+      "better-auth + sqlite (drizzle) + hono + vite + tanstack-router + shadcn + biome + docker",
+    projectName: "mx-ba-sqlite-hono-vite-tsr-biome",
+    auth: "better-auth",
+    database: "sqlite",
+    api: "hono",
+    bundler: "vite",
+    router: "tanstack-router",
+    shadcn: true,
+    linter: "biome",
+    deploy: ["docker"],
+  },
 ];
 
 describe("Full pairwise E2E verification matrix (install, typecheck, lint, build)", () => {
@@ -172,8 +185,54 @@ describe("Full pairwise E2E verification matrix (install, typecheck, lint, build
 
           // Auth assertions
           expect(existsSync(path.join(targetDir, "packages/auth/package.json"))).toBe(true);
-          if (item.auth === "better-auth" && item.database === "postgresql") {
+          if (
+            item.auth === "better-auth" &&
+            (item.database === "postgresql" || item.database === "sqlite")
+          ) {
             expect(existsSync(path.join(targetDir, "packages/db/src/schema/auth.ts"))).toBe(true);
+          }
+
+          // SQLite-specific generated file assertions
+          if (item.database === "sqlite") {
+            const itemsSchema = await readFile(
+              path.join(targetDir, "packages/db/src/schema/items.ts"),
+              "utf8",
+            );
+            expect(itemsSchema).toContain("sqliteTable");
+
+            const authSchema = await readFile(
+              path.join(targetDir, "packages/db/src/schema/auth.ts"),
+              "utf8",
+            );
+            expect(authSchema).toContain("sqliteTable");
+
+            const drizzleConfig = await readFile(
+              path.join(targetDir, "packages/db/drizzle.config.ts"),
+              "utf8",
+            );
+            expect(drizzleConfig).toContain('dialect: "sqlite"');
+
+            const authIndex = await readFile(
+              path.join(targetDir, "packages/auth/src/index.ts"),
+              "utf8",
+            );
+            expect(authIndex).toContain('provider: "sqlite"');
+
+            const dockerCompose = await readFile(
+              path.join(targetDir, "docker-compose.yml"),
+              "utf8",
+            );
+            expect(dockerCompose).toContain("sqlite_data:/app/data");
+            expect(dockerCompose).not.toMatch(/^\s{2}db:/m);
+
+            const apiDockerfile = await readFile(
+              path.join(targetDir, "apps/api/Dockerfile"),
+              "utf8",
+            );
+            expect(apiDockerfile).toContain("/app/data");
+
+            const gitignore = await readFile(path.join(targetDir, ".gitignore"), "utf8");
+            expect(gitignore).toContain("data/*.db");
           }
 
           // Linter assertions
@@ -203,6 +262,13 @@ describe("Full pairwise E2E verification matrix (install, typecheck, lint, build
 
           // Install, typecheck, lint, build
           assertOk("bun install", await exec(["bun", "install"], targetDir));
+
+          if (item.database === "sqlite") {
+            await copyFile(path.join(targetDir, ".env.example"), path.join(targetDir, ".env"));
+            assertOk("bun run db:push", await exec(["bun", "run", "db:push"], targetDir));
+            expect(existsSync(path.join(targetDir, "data/local.db"))).toBe(true);
+          }
+
           assertOk("bun run typecheck", await exec(["bun", "run", "typecheck"], targetDir));
           assertOk("bun run lint", await exec(["bun", "run", "lint"], targetDir));
           assertOk("bun run build", await exec(["bun", "run", "build"], targetDir));
@@ -219,6 +285,46 @@ describe("Full pairwise E2E verification matrix (install, typecheck, lint, build
           if (item.shadcn) {
             const cssFiles = await findFilesByExt(path.join(targetDir, "apps/web/dist"), ".css");
             expect(cssFiles.length).toBeGreaterThan(0);
+          }
+
+          // Live SQLite HTTP smoke test
+          if (item.database === "sqlite") {
+            const smokeScript = `
+              import { app } from "./apps/api/src/app.ts";
+
+              const healthRes = await app.request("/api/health");
+              if (healthRes.status !== 200) {
+                throw new Error("Expected /api/health 200, got " + healthRes.status + ": " + (await healthRes.text()));
+              }
+              const healthBody = await healthRes.json();
+              if (healthBody?.database?.status !== "connected") {
+                throw new Error("Expected database.status === connected, got " + JSON.stringify(healthBody));
+              }
+
+              const createRes = await app.request("/api/items", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ title: "SQLite works" }),
+              });
+              if (createRes.status !== 201) {
+                throw new Error("Expected POST /api/items 201, got " + createRes.status + ": " + (await createRes.text()));
+              }
+
+              const listRes = await app.request("/api/items");
+              if (listRes.status !== 200) {
+                throw new Error("Expected GET /api/items 200, got " + listRes.status + ": " + (await listRes.text()));
+              }
+              const listBody = await listRes.json();
+              const items = Array.isArray(listBody) ? listBody : listBody?.items;
+              if (!Array.isArray(items) || !items.some((i) => i.title === "SQLite works")) {
+                throw new Error("Expected persisted item 'SQLite works', got " + JSON.stringify(listBody));
+              }
+              console.log("SQLite HTTP smoke test passed:", JSON.stringify({ health: healthBody.database, count: items.length }));
+            `;
+            assertOk(
+              "SQLite live HTTP smoke test",
+              await exec(["bun", "--env-file=.env", "-e", smokeScript], targetDir),
+            );
           }
         } finally {
           await rm(rootTmp, { recursive: true, force: true });

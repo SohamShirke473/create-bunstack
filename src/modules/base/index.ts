@@ -1,6 +1,20 @@
 import type { ScaffoldModule } from "../../core/types.ts";
 import type { ProjectConfig } from "../../schema.ts";
 
+function formatDatabaseChoice(config: ProjectConfig): string {
+  if (config.database === "none") {
+    return "None";
+  }
+  const dbLabel =
+    config.database === "postgresql"
+      ? "PostgreSQL"
+      : config.database === "sqlite"
+        ? "SQLite"
+        : "MongoDB";
+  const ormLabel = config.orm === "drizzle" ? "Drizzle" : "Mongoose";
+  return `${dbLabel} (${ormLabel})`;
+}
+
 function buildReadme(config: ProjectConfig): string {
   const stackRows: Array<[string, string]> = [
     ["Runtime & Package Manager", "Bun"],
@@ -9,7 +23,7 @@ function buildReadme(config: ProjectConfig): string {
     ["Router", config.router],
     ["UI Components", config.shadcn ? "Tailwind CSS + shadcn/ui" : "Plain CSS"],
     ["API Framework", config.api],
-    ["Database & ORM", config.database === "none" ? "None" : `${config.database} (${config.orm})`],
+    ["Database & ORM", formatDatabaseChoice(config)],
     ["Auth", config.auth],
     ["Linter", config.linter],
     ["Deploy", config.deploy.length > 0 ? config.deploy.join(", ") : "None"],

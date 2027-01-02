@@ -531,6 +531,14 @@ const quickstartCmd = "bunx create-bunstack";
                       <button
                         type="button"
                         class="seg-btn"
+                        data-value="sqlite"
+                        aria-pressed="false"
+                      >
+                        SQLite <span class="seg-sub">Drizzle</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="seg-btn"
                         data-value="mongodb"
                         aria-pressed="false"
                       >
@@ -565,7 +573,7 @@ const quickstartCmd = "bunx create-bunstack";
                       </button>
                     </div>
                     <p id="auth-guardrail" class="guardrail-note" data-visible="false">
-                      Better Auth requires PostgreSQL or MongoDB.
+                      Better Auth requires PostgreSQL, SQLite, or MongoDB.
                     </p>
                   </div>
 
@@ -1155,7 +1163,7 @@ const quickstartCmd = "bunx create-bunstack";
     type Bundler = "vite" | "bun";
     type Router = "tanstack-router" | "react-router";
     type ApiFramework = "hono" | "elysia";
-    type Database = "postgresql" | "mongodb" | "none";
+    type Database = "postgresql" | "sqlite" | "mongodb" | "none";
     type Auth = "better-auth" | "clerk" | "none";
     type Linter = "biome" | "oxlint" | "eslint";
     type StudioTab = "stack" | "files" | "code" | "run";
@@ -1217,7 +1225,9 @@ const quickstartCmd = "bunx create-bunstack";
       if (s.router !== DEFAULTS.router) parts.push("--router", s.router);
       if (s.api !== DEFAULTS.api) parts.push("--api", s.api);
 
-      if (s.database === "mongodb") {
+      if (s.database === "sqlite") {
+        parts.push("--database", "sqlite");
+      } else if (s.database === "mongodb") {
         parts.push("--database", "mongodb", "--orm", "mongoose");
       } else if (s.database === "none") {
         parts.push("--database", "none");
@@ -1256,9 +1266,11 @@ const quickstartCmd = "bunx create-bunstack";
         s.api === "hono" ? "Hono" : "Elysia",
         s.database === "postgresql"
           ? "PostgreSQL"
-          : s.database === "mongodb"
-            ? "MongoDB"
-            : "In-Memory",
+          : s.database === "sqlite"
+            ? "SQLite"
+            : s.database === "mongodb"
+              ? "MongoDB"
+              : "In-Memory",
         s.auth === "better-auth" ? "Better Auth" : s.auth === "clerk" ? "Clerk" : "No Auth",
       ];
       return labels.map((l) => `<span class="stack-badge">${escapeHtml(l)}</span>`).join("");
@@ -1341,6 +1353,12 @@ const quickstartCmd = "bunx create-bunstack";
           comment: "Drizzle ORM + PostgreSQL (@workspace/db)",
           children: ["drizzle.config.ts", "src/schema.ts"],
         });
+      } else if (s.database === "sqlite") {
+        pkgEntries.push({
+          name: "db/",
+          comment: "Drizzle ORM + bun:sqlite (@workspace/db)",
+          children: ["drizzle.config.ts", "src/schema.ts"],
+        });
       } else if (s.database === "mongodb") {
         pkgEntries.push({
           name: "db/",
@@ -1377,10 +1395,19 @@ const quickstartCmd = "bunx create-bunstack";
 
       // Root files
       const rootFiles: Array<{ file: string; comment: string }> = [];
+      if (s.database === "sqlite") {
+        rootFiles.push({
+          file: "data/local.db",
+          comment: "Local SQLite file (created on db:push)",
+        });
+      }
       if (s.docker) {
         rootFiles.push({
           file: "docker-compose.yml",
-          comment: "Multi-stage Docker & local DB services",
+          comment:
+            s.database === "sqlite"
+              ? "Multi-stage Docker + sqlite_data volume"
+              : "Multi-stage Docker & local DB services",
         });
       }
       rootFiles.push({ file: "turbo.json", comment: "Turborepo task pipeline" });
@@ -1415,10 +1442,12 @@ const quickstartCmd = "bunx create-bunstack";
           active: s.database !== "none",
           text:
             s.database === "postgresql"
-              ? "Drizzle"
-              : s.database === "mongodb"
-                ? "Mongoose"
-                : "In-memory",
+              ? "Drizzle (PG)"
+              : s.database === "sqlite"
+                ? "Drizzle (SQLite)"
+                : s.database === "mongodb"
+                  ? "Mongoose"
+                  : "In-memory",
         },
         {
           label: "packages/auth",
@@ -1565,7 +1594,9 @@ const quickstartCmd = "bunx create-bunstack";
       }
 
       const envHintParts: string[] = [];
-      if (s.database === "postgresql") envHintParts.push("DATABASE_URL");
+      if (s.database === "postgresql" || s.database === "sqlite") {
+        envHintParts.push("DATABASE_URL");
+      }
       if (s.database === "mongodb") envHintParts.push("MONGODB_URI");
       if (s.auth === "better-auth") envHintParts.push("BETTER_AUTH_SECRET");
       if (s.auth === "clerk") {
@@ -1593,7 +1624,7 @@ const quickstartCmd = "bunx create-bunstack";
         },
       ];
 
-      if (s.docker && s.database !== "none") {
+      if (s.docker && (s.database === "postgresql" || s.database === "mongodb")) {
         steps.push({
           id: "run-cmd-db-up",
           title:
@@ -1605,11 +1636,17 @@ const quickstartCmd = "bunx create-bunstack";
         });
       }
 
-      if (s.database === "postgresql") {
+      if (s.database === "postgresql" || s.database === "sqlite") {
         steps.push({
           id: "run-cmd-db-push",
-          title: "Push Drizzle schema to PostgreSQL",
-          desc: "Syncs tables from packages/db/src/schema.ts to your local Postgres instance.",
+          title:
+            s.database === "sqlite"
+              ? "Push Drizzle schema to SQLite"
+              : "Push Drizzle schema to PostgreSQL",
+          desc:
+            s.database === "sqlite"
+              ? "Creates data/local.db and syncs tables from packages/db/src/schema.ts via bun:sqlite."
+              : "Syncs tables from packages/db/src/schema.ts to your local Postgres instance.",
           cmd: "bun run db:push",
         });
       }

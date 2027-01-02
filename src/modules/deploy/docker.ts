@@ -158,6 +158,43 @@ volumes:
 `;
   }
 
+  if (database === "sqlite") {
+    return `services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: "3001"
+      CORS_ORIGIN: \${CORS_ORIGIN:-http://localhost:3000}
+      DATABASE_URL: /app/data/app.db
+    ports:
+      - "3001:3001"
+    volumes:
+      - sqlite_data:/app/data
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+${webBuildArgs}
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+volumes:
+  sqlite_data:
+`;
+  }
+
   return `services:
   api:
     build:
@@ -208,6 +245,11 @@ dist
 `,
     );
 
+    const sqliteDataDirStep =
+      ctx.config.database === "sqlite"
+        ? "\nRUN mkdir -p /app/data && chown -R bun:bun /app/data\n"
+        : "\n";
+
     ctx.writeFile(
       "apps/api/Dockerfile",
       `FROM oven/bun:1-slim AS pruner
@@ -229,8 +271,7 @@ ENV NODE_ENV=production
 ENV PORT=3001
 
 COPY --from=installer --chown=bun:bun /app/apps/api/dist ./apps/api/dist
-
-USER bun
+${sqliteDataDirStep}USER bun
 EXPOSE 3001
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \\
@@ -273,7 +314,7 @@ CMD ["bun", "run", "apps/api/dist/index.js"]
     ctx.addScript("", "docker:up", "docker compose up --build");
     ctx.addScript("", "docker:down", "docker compose down");
 
-    if (ctx.config.database !== "none") {
+    if (ctx.config.database === "postgresql" || ctx.config.database === "mongodb") {
       ctx.addScript("", "db:up", "docker compose up -d db");
       ctx.addNextStep("bun run db:up (starts local database container)");
     }

@@ -71,16 +71,16 @@ Every scaffolded workspace ships with:
 
 ### Configurable Layers
 
-| Layer              | Options                                                                            | Default                  | Planned            |
-| ------------------ | ---------------------------------------------------------------------------------- | ------------------------ | ------------------ |
-| Frontend Bundler   | `vite`, `bun`                                                                      | `vite`                   | —                  |
-| Frontend Router    | `tanstack-router`, `react-router`                                                  | `tanstack-router`        | —                  |
-| UI Components      | `packages/ui` (**shadcn/ui** Base UI + Tailwind CSS v4), `--no-shadcn` (Plain CSS) | `--shadcn`               | —                  |
-| API & Typed RPC    | `hono` (`hc` RPC), `elysia` (Eden Treaty)                                          | `hono`                   | —                  |
-| Database & ORM     | `postgresql` + `drizzle`, `mongodb` + `mongoose`, `none` (in-memory)               | `postgresql` + `drizzle` | Prisma 7           |
-| Authentication     | `better-auth`, `clerk`, `none`                                                     | `better-auth`            | —                  |
-| Linter & Formatter | `biome`, `oxlint` (Oxlint + Oxfmt), `eslint` (ESLint + Prettier)                   | `biome`                  | —                  |
-| Deployment         | `docker`, `--no-deploy`                                                            | `docker`                 | Vercel, Cloudflare |
+| Layer              | Options                                                                                                   | Default                  | Planned            |
+| ------------------ | --------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------ |
+| Frontend Bundler   | `vite`, `bun`                                                                                             | `vite`                   | —                  |
+| Frontend Router    | `tanstack-router`, `react-router`                                                                         | `tanstack-router`        | —                  |
+| UI Components      | `packages/ui` (**shadcn/ui** Base UI + Tailwind CSS v4), `--no-shadcn` (Plain CSS)                        | `--shadcn`               | —                  |
+| API & Typed RPC    | `hono` (`hc` RPC), `elysia` (Eden Treaty)                                                                 | `hono`                   | —                  |
+| Database & ORM     | `postgresql` + `drizzle`, `sqlite` + `drizzle` (`bun:sqlite`), `mongodb` + `mongoose`, `none` (in-memory) | `postgresql` + `drizzle` | Prisma 7           |
+| Authentication     | `better-auth`, `clerk`, `none`                                                                            | `better-auth`            | —                  |
+| Linter & Formatter | `biome`, `oxlint` (Oxlint + Oxfmt), `eslint` (ESLint + Prettier)                                          | `biome`                  | —                  |
+| Deployment         | `docker`, `--no-deploy`                                                                                   | `docker`                 | Vercel, Cloudflare |
 
 ## CLI Flags
 
@@ -88,27 +88,27 @@ Every scaffolded workspace ships with:
 Usage: create-bunstack [options] [project-name]
 ```
 
-| Flag                         | Description                                   | Values / Default                          |
-| ---------------------------- | --------------------------------------------- | ----------------------------------------- |
-| `[project-name]`             | Name of the project directory to create       | Prompted (`my-bunstack-app` with `--yes`) |
-| `--bundler <bundler>`        | Frontend bundler                              | `vite` \| `bun`                           |
-| `--router <router>`          | Frontend router                               | `tanstack-router` \| `react-router`       |
-| `--api <framework>`          | Backend API framework                         | `hono` \| `elysia`                        |
-| `--database <db>`            | Database engine                               | `postgresql` \| `mongodb` \| `none`       |
-| `--orm <orm>`                | ORM / ODM (must match database)               | `drizzle` \| `mongoose` \| `none`         |
-| `--auth <provider>`          | Authentication provider                       | `better-auth` \| `clerk` \| `none`        |
-| `--linter <linter>`          | Linter & formatter                            | `biome` \| `oxlint` \| `eslint`           |
-| `--deploy <targets>`         | Comma-separated deployment targets            | `docker`                                  |
-| `--no-deploy`                | Skip deployment configuration                 | —                                         |
-| `--shadcn` / `--no-shadcn`   | Include or skip `packages/ui` shadcn/ui setup | Enabled by default                        |
-| `--install` / `--no-install` | Run or skip `bun install` after scaffolding   | Enabled by default                        |
-| `--git` / `--no-git`         | Initialize or skip git repository             | Enabled by default                        |
-| `-y, --yes`                  | Accept defaults and skip interactive prompts  | `false`                                   |
-| `--overwrite`                | Overwrite a non-empty target directory        | `false`                                   |
+| Flag                         | Description                                   | Values / Default                                |
+| ---------------------------- | --------------------------------------------- | ----------------------------------------------- |
+| `[project-name]`             | Name of the project directory to create       | Prompted (`my-bunstack-app` with `--yes`)       |
+| `--bundler <bundler>`        | Frontend bundler                              | `vite` \| `bun`                                 |
+| `--router <router>`          | Frontend router                               | `tanstack-router` \| `react-router`             |
+| `--api <framework>`          | Backend API framework                         | `hono` \| `elysia`                              |
+| `--database <db>`            | Database engine                               | `postgresql` \| `sqlite` \| `mongodb` \| `none` |
+| `--orm <orm>`                | ORM / ODM (must match database)               | `drizzle` \| `mongoose` \| `none`               |
+| `--auth <provider>`          | Authentication provider                       | `better-auth` \| `clerk` \| `none`              |
+| `--linter <linter>`          | Linter & formatter                            | `biome` \| `oxlint` \| `eslint`                 |
+| `--deploy <targets>`         | Comma-separated deployment targets            | `docker`                                        |
+| `--no-deploy`                | Skip deployment configuration                 | —                                               |
+| `--shadcn` / `--no-shadcn`   | Include or skip `packages/ui` shadcn/ui setup | Enabled by default                              |
+| `--install` / `--no-install` | Run or skip `bun install` after scaffolding   | Enabled by default                              |
+| `--git` / `--no-git`         | Initialize or skip git repository             | Enabled by default                              |
+| `-y, --yes`                  | Accept defaults and skip interactive prompts  | `false`                                         |
+| `--overwrite`                | Overwrite a non-empty target directory        | `false`                                         |
 
 > **Compatibility notes:**
-> - `postgresql` pairs with `drizzle`; `mongodb` pairs with `mongoose`; `none` pairs with `none`.
-> - `better-auth` requires a database (`postgresql` or `mongodb`). Use `clerk` or `none` when `--database none` is selected.
+> - `postgresql` and `sqlite` pair with `drizzle`; `mongodb` pairs with `mongoose`; `none` pairs with `none`.
+> - `better-auth` requires a database (`postgresql`, `sqlite`, or `mongodb`). Use `clerk` or `none` when `--database none` is selected.
 
 ## Generated Monorepo Structure
 

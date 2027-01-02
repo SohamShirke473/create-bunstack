@@ -59,7 +59,7 @@ ${plugins.join("\n")}
 `;
 }
 
-function buildViteTsConfig(hasShadcn: boolean): string {
+function buildViteTsConfig(hasShadcn: boolean, needsBunTypes: boolean): string {
   const paths: Record<string, string[]> = {
     "@/*": ["./src/*"],
   };
@@ -67,13 +67,15 @@ function buildViteTsConfig(hasShadcn: boolean): string {
     paths["@workspace/ui/*"] = ["../../packages/ui/src/*"];
   }
 
+  const types = needsBunTypes ? ["vite/client", "bun"] : ["vite/client"];
+
   return `${JSON.stringify(
     {
       extends: "../../tsconfig.base.json",
       compilerOptions: {
         jsx: "react-jsx",
         lib: ["ESNext", "DOM", "DOM.Iterable"],
-        types: ["vite/client"],
+        types,
         paths,
       },
       include: ["src", "vite.config.ts"],
@@ -94,6 +96,11 @@ export const viteBundlerModule: ScaffoldModule = {
     ctx.addDevDep("apps/web", "vite");
     ctx.addDevDep("apps/web", "@vitejs/plugin-react");
 
+    const needsBunTypes = ctx.config.database === "sqlite";
+    if (needsBunTypes) {
+      ctx.addDevDep("apps/web", "@types/bun");
+    }
+
     if (ctx.config.shadcn) {
       ctx.addDevDep("apps/web", "tailwindcss");
       ctx.addDevDep("apps/web", "@tailwindcss/vite");
@@ -109,6 +116,6 @@ export const viteBundlerModule: ScaffoldModule = {
     ctx.addScript("apps/web", "clean", "rm -rf dist");
 
     ctx.writeFile("apps/web/vite.config.ts", buildViteConfig(ctx));
-    ctx.writeFile("apps/web/tsconfig.json", buildViteTsConfig(ctx.config.shadcn));
+    ctx.writeFile("apps/web/tsconfig.json", buildViteTsConfig(ctx.config.shadcn, needsBunTypes));
   },
 };

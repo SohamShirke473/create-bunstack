@@ -9,7 +9,7 @@ export type Router = z.infer<typeof RouterSchema>;
 export const ApiFrameworkSchema = z.enum(["hono", "elysia"]);
 export type ApiFramework = z.infer<typeof ApiFrameworkSchema>;
 
-export const DatabaseSchema = z.enum(["postgresql", "mongodb", "none"]);
+export const DatabaseSchema = z.enum(["postgresql", "sqlite", "mongodb", "none"]);
 export type Database = z.infer<typeof DatabaseSchema>;
 
 export const OrmSchema = z.enum(["drizzle", "mongoose", "none"]);
@@ -66,6 +66,7 @@ export const DEFAULT_CONFIG: Omit<ProjectConfig, "projectName" | "targetDir" | "
 export function deriveOrm(database: Database): Orm {
   switch (database) {
     case "postgresql":
+    case "sqlite":
       return "drizzle";
     case "mongodb":
       return "mongoose";
@@ -116,7 +117,7 @@ export function resolveAndValidateConfig(
 
   if (config.auth === "better-auth" && config.database === "none") {
     throw new Error(
-      `Incompatible auth/database combination: "better-auth" requires a database. Choose --database postgresql or --database mongodb, or switch to --auth clerk / --auth none.`,
+      `Incompatible auth/database combination: "better-auth" requires a database. Choose --database postgresql, --database sqlite, or --database mongodb, or switch to --auth clerk / --auth none.`,
     );
   }
 

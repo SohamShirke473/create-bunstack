@@ -101,7 +101,7 @@ export async function runCli(argv: string[] = process.argv): Promise<void> {
     .option("--bundler <bundler>", "Frontend bundler (vite | bun)")
     .option("--router <router>", "Frontend router (tanstack-router | react-router)")
     .option("--api <framework>", "API framework (hono | elysia)")
-    .option("--database <db>", "Database (postgresql | mongodb | none)")
+    .option("--database <db>", "Database (postgresql | sqlite | mongodb | none)")
     .option("--orm <orm>", "ORM (drizzle | mongoose | none)")
     .option("--auth <provider>", "Auth provider (better-auth | clerk | none)")
     .option("--linter <linter>", "Linter & formatter (biome | oxlint | eslint)")

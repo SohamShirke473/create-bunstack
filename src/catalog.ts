@@ -9,6 +9,7 @@ export const CATALOG = {
   "@elysiajs/cors": "^1.4.3",
   "drizzle-orm": "^0.45.4",
   "drizzle-kit": "^0.31.11",
+  "@libsql/client": "^0.18.0",
   postgres: "^4.4.0",
   mongoose: "^9.13.7",
   react: "^19.3.1",

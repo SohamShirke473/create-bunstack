@@ -28,6 +28,19 @@ describe("resolveAndValidateConfig", () => {
     expect(config.git).toBe(true);
   });
 
+  test("derives drizzle for sqlite and allows better-auth", () => {
+    const config = resolveAndValidateConfig({
+      projectName: "sqlite-app",
+      targetDir: "/tmp/sqlite-app",
+      database: "sqlite",
+      auth: "better-auth",
+    });
+
+    expect(config.database).toBe("sqlite");
+    expect(config.orm).toBe("drizzle");
+    expect(config.auth).toBe("better-auth");
+  });
+
   test("derives mongoose for mongodb", () => {
     const config = resolveAndValidateConfig({
       projectName: "mongo-app",
@@ -76,6 +89,15 @@ describe("resolveAndValidateConfig", () => {
         targetDir: "/tmp/bad-orm-3",
         database: "none",
         orm: "drizzle",
+      }),
+    ).toThrow(/Incompatible database\/ORM combination/);
+
+    expect(() =>
+      resolveAndValidateConfig({
+        projectName: "bad-orm-4",
+        targetDir: "/tmp/bad-orm-4",
+        database: "sqlite",
+        orm: "mongoose",
       }),
     ).toThrow(/Incompatible database\/ORM combination/);
   });

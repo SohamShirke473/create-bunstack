@@ -62,7 +62,77 @@ export const verification = pgTable("verification", {
 });
 `;
 
-const DRIZZLE_AUTH_INDEX = `import { account, db, session, user, verification } from "@workspace/db";
+const DRIZZLE_SQLITE_AUTH_SCHEMA = `import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+export const user = sqliteTable("user", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  emailVerified: integer("email_verified", { mode: "boolean" }).default(false).notNull(),
+  image: text("image"),
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .$defaultFn(() => new Date())
+    .notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp" })
+    .$defaultFn(() => new Date())
+    .notNull(),
+});
+
+export const session = sqliteTable("session", {
+  id: text("id").primaryKey(),
+  expiresAt: integer("expires_at", { mode: "timestamp" }).notNull(),
+  token: text("token").notNull().unique(),
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .$defaultFn(() => new Date())
+    .notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp" })
+    .$defaultFn(() => new Date())
+    .notNull(),
+  ipAddress: text("ip_address"),
+  userAgent: text("user_agent"),
+  userId: text("user_id")
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" }),
+});
+
+export const account = sqliteTable("account", {
+  id: text("id").primaryKey(),
+  accountId: text("account_id").notNull(),
+  providerId: text("provider_id").notNull(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" }),
+  accessToken: text("access_token"),
+  refreshToken: text("refresh_token"),
+  idToken: text("id_token"),
+  accessTokenExpiresAt: integer("access_token_expires_at", { mode: "timestamp" }),
+  refreshTokenExpiresAt: integer("refresh_token_expires_at", { mode: "timestamp" }),
+  scope: text("scope"),
+  password: text("password"),
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .$defaultFn(() => new Date())
+    .notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp" })
+    .$defaultFn(() => new Date())
+    .notNull(),
+});
+
+export const verification = sqliteTable("verification", {
+  id: text("id").primaryKey(),
+  identifier: text("identifier").notNull(),
+  value: text("value").notNull(),
+  expiresAt: integer("expires_at", { mode: "timestamp" }).notNull(),
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .$defaultFn(() => new Date())
+    .notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp" })
+    .$defaultFn(() => new Date())
+    .notNull(),
+});
+`;
+
+function buildDrizzleAuthIndex(provider: "pg" | "sqlite"): string {
+  return `import { account, db, session, user, verification } from "@workspace/db";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 
@@ -103,7 +173,7 @@ const secret = resolveBetterAuthSecret(rawEnv);
 
 const authInstance = betterAuth({
   database: drizzleAdapter(db, {
-    provider: "pg",
+    provider: "${provider}",
     schema: authSchema,
   }),
   emailAndPassword: {
@@ -130,6 +200,7 @@ export async function getSession(headers: Headers) {
   return auth.api.getSession({ headers });
 }
 `;
+}
 
 const MONGOOSE_AUTH_INDEX = `import { connectDb, getMongoClient } from "@workspace/db";
 import { betterAuth } from "better-auth";
@@ -751,9 +822,16 @@ export const betterAuthModule: ScaffoldModule = {
     ctx.writeFile("packages/auth/tsconfig.json", `${JSON.stringify(AUTH_TSCONFIG, null, 2)}\n`);
 
     if (ctx.config.orm === "drizzle") {
-      ctx.writeFile("packages/db/src/schema/auth.ts", DRIZZLE_AUTH_SCHEMA);
+      const isSqlite = ctx.config.database === "sqlite";
+      ctx.writeFile(
+        "packages/db/src/schema/auth.ts",
+        isSqlite ? DRIZZLE_SQLITE_AUTH_SCHEMA : DRIZZLE_AUTH_SCHEMA,
+      );
       ctx.appendFile("packages/db/src/schema/index.ts", '\nexport * from "./auth";\n');
-      ctx.writeFile("packages/auth/src/index.ts", DRIZZLE_AUTH_INDEX);
+      ctx.writeFile(
+        "packages/auth/src/index.ts",
+        buildDrizzleAuthIndex(isSqlite ? "sqlite" : "pg"),
+      );
     } else if (ctx.config.orm === "mongoose") {
       ctx.writeFile("packages/auth/src/index.ts", MONGOOSE_AUTH_INDEX);
     }

@@ -109,6 +109,7 @@ export async function runInteractivePrompts(
         initialValue: DEFAULT_CONFIG.database,
         options: [
           { value: "postgresql", label: "PostgreSQL", hint: "with Drizzle ORM" },
+          { value: "sqlite", label: "SQLite", hint: "with Drizzle ORM (bun:sqlite)" },
           { value: "mongodb", label: "MongoDB", hint: "with Mongoose" },
           { value: "none", label: "None", hint: "No database setup" },
         ],
